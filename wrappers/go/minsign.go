@@ -96,6 +96,7 @@ type Client struct {
 	procGetAffiliatePaymentTax   *syscall.LazyProc
 	procGetAffiliateClickReport  *syscall.LazyProc
 	procGetAffiliateBilling      *syscall.LazyProc
+	procGetProductCreatorVideos  *syscall.LazyProc
 	procInvoke                   *syscall.LazyProc
 	procFree                     *syscall.LazyProc
 	initInfo                     map[string]any
@@ -162,6 +163,7 @@ func NewClient(cfg Config) (*Client, error) {
 		procGetAffiliatePaymentTax:   dll.NewProc("MinSign_GetAffiliatePaymentTax"),
 		procGetAffiliateClickReport:  dll.NewProc("MinSign_GetAffiliateClickReport"),
 		procGetAffiliateBilling:      dll.NewProc("MinSign_GetAffiliateBilling"),
+		procGetProductCreatorVideos:  dll.NewProc("MinSign_GetProductCreatorVideos"),
 		procInvoke:                   dll.NewProc("MinSign_Invoke"),
 		procFree:                   dll.NewProc("MinSign_Free"),
 	}
@@ -591,6 +593,11 @@ func (c *Client) GetAffiliateClickReport(req any) (map[string]any, error) {
 // GetAffiliateBilling [v2.1.0] fetches payout billing records and per-bill MCN fee deductions.
 func (c *Client) GetAffiliateBilling(req any) (map[string]any, error) {
 	return c.callDirectOrInvoke(c.procGetAffiliateBilling, "get_affiliate_billing", req)
+}
+
+// GetProductCreatorVideos lists creator videos ("Video tu Nha Sang Tao") for a product URL/shortlink or shopId + itemId.
+func (c *Client) GetProductCreatorVideos(req any) (map[string]any, error) {
+	return c.callDirectOrInvoke(c.procGetProductCreatorVideos, "get_product_creator_videos", req)
 }
 
 // ============================================================================

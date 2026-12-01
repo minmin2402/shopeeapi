@@ -91,6 +91,8 @@ public final class MinSignSdk implements AutoCloseable {
 
         Pointer MinSign_GetAffiliateBilling(byte[] reqJsonUtf8);
 
+        Pointer MinSign_GetProductCreatorVideos(byte[] reqJsonUtf8);
+
         Pointer MinSign_Invoke(byte[] actionUtf8, byte[] reqJsonUtf8);
 
         void MinSign_Free(Pointer ptr);
@@ -618,6 +620,12 @@ public final class MinSignSdk implements AutoCloseable {
     public String getAffiliateBilling(String jsonPayload) {
         ensureOpen();
         return consumePointer(this.nativeLib.MinSign_GetAffiliateBilling(toUtf8CString(normalizeJson(jsonPayload))));
+    }
+
+    /** List creator videos ("Video tu Nha Sang Tao") for a product URL/shortlink or shopId + itemId. */
+    public String getProductCreatorVideos(String jsonPayload) {
+        ensureOpen();
+        return consumePointer(this.nativeLib.MinSign_GetProductCreatorVideos(toUtf8CString(normalizeJson(jsonPayload))));
     }
 
     @Override

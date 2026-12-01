@@ -1,6 +1,6 @@
-# MinSign Native Universal SDK — Complete 54-API Reference (`v2.1.0`)
+# MinSign Native Universal SDK — Complete 55-API Reference (`v2.2.0`)
 
-**Library:** `bin/win-x64/minsign_sdk.dll` (`v2.1.0` · **54 Action APIs** · **58 C-ABI Exports**)  
+**Library:** `bin/win-x64/minsign_sdk.dll` (`v2.2.0` · **55 Action APIs** · **59 C-ABI Exports**)  
 **Cloud Signer:** `https://vip-sign.minmintool.site` (requires `X-API-Key`)  
 **Supported Regions:** `VN` (`shopee.vn`), `ID` (`shopee.co.id`), `TH` (`shopee.co.th`), `MY` (`shopee.com.my`), `PH` (`shopee.ph`), `SG` (`shopee.sg`), `TW` (`shopee.tw`), `BR` (`shopee.com.br`)
 
@@ -31,9 +31,9 @@ Every C-ABI export returns a heap-allocated UTF-8 JSON C-string (`char*`). **Cal
 
 | C-ABI Signature | Purpose |
 |---|---|
-| `char* MinSign_Version(void)` | Returns `{"ok":true,"code":0,"data":{"version":"2.1.0",...}}`. |
+| `char* MinSign_Version(void)` | Returns `{"ok":true,"code":0,"data":{"version":"2.2.0",...}}`. |
 | `char* MinSign_Init(const char* configJson)` | Initializes the singleton SDK client. Must be called once before invoking APIs. |
-| `char* MinSign_Invoke(const char* action, const char* reqJson)` | Universal dispatcher accepting any of the 54 snake_case `action` names below. |
+| `char* MinSign_Invoke(const char* action, const char* reqJson)` | Universal dispatcher accepting any of the 55 snake_case `action` names below. |
 | `void MinSign_Free(char* ptr)` | Frees any `char*` pointer returned by the DLL. Never pass to standard `free()`. |
 
 **`MinSign_Init` Request JSON:**
@@ -58,7 +58,7 @@ Every C-ABI export returns a heap-allocated UTF-8 JSON C-string (`char*`). **Cal
 
 ---
 
-## Table of Contents (54 Action APIs)
+## Table of Contents (55 Action APIs)
 
 1. [System, Device Vault & Dual Signing (7 APIs)](#1-system-device-vault--dual-signing-7-apis)
 2. [Products, Shops, Ratings & Discovery (16 APIs)](#2-products-shops-ratings--discovery-16-apis)
@@ -67,7 +67,7 @@ Every C-ABI export returns a heap-allocated UTF-8 JSON C-string (`char*`). **Cal
 5. [Shopee Video Studio, Scraper & View Booster (8 APIs)](#5-shopee-video-studio-scraper--view-booster-8-apis)
 6. [Shopee Live Commerce & Viewer Engine (4 APIs)](#6-shopee-live-commerce--viewer-engine-4-apis)
 7. [Universal Signed HTTP Gateway (1 API)](#7-universal-signed-http-gateway-1-api)
-8. [Shopee MCN, Invitation Accept (`acp`) & Affiliate Center (10 APIs — *NEW in v2.1*)](#8-shopee-mcn-invitation-accept-acp--affiliate-center-10-apis--new-in-v21)
+8. [Shopee MCN, Invitation Accept (`acp`) & Affiliate Center (11 APIs — *Updated v2.2*)](#8-shopee-mcn-invitation-accept-acp--affiliate-center-11-apis--updated-v22)
 
 ---
 
@@ -886,7 +886,7 @@ Universal signed HTTP client for calling **any** Shopee GET or POST API through 
 
 ---
 
-## 8. Shopee MCN, Invitation Accept (`acp`) & Affiliate Center (10 APIs — *NEW in v2.1*)
+## 8. Shopee MCN, Invitation Accept (`acp`) & Affiliate Center (11 APIs — *Updated v2.2*)
 
 ### 8.1 `get_affiliate_user_profile` (`MinSign_GetAffiliateUserProfile`)
 Queries `GET https://affiliate.<domain>/api/v3/user/profile` (Web Signer + automatic Mobile fallback) to retrieve `affiliateId`, `region`, `shopeeUserName`, `paymentSettingStatus`, `paymentSettingTaxStatus`, and `isAllowMcnSetAds`.
@@ -938,3 +938,64 @@ Queries `GET https://affiliate.<domain>/api/v1/click_report/list` within a Unix 
 ### 8.10 `get_affiliate_billing` (`MinSign_GetAffiliateBilling`)
 Queries `GET https://affiliate.<domain>/api/v3/payment/billing_list` (with `settlement_cycle=4` for `VN`) and optionally `billing_detail` (`validationId` or `includeDetails: true`), returning normalized gross payouts, tax withheld, MCN deductions, and net payouts.
 - **Request:** `{ "cookie": "...", "days": 365, "validationId": "", "includeDetails": false, "country": "VN", "proxy": "" }`
+
+### 8.11 `get_product_creator_videos` (`MinSign_GetProductCreatorVideos`) — *NEW in v2.2*
+Lists **"Video từ Nhà Sáng Tạo"** (creator showcase videos attached to a product) by accepting a full product URL, `s.shopee.*` shortlink, `/opaanlp/{shop}/{item}`, or explicit `shopId` + `itemId`, then executing `GetAffiliateVideoCaseQuery` against `https://affiliate.<domain>/api/v3/gql?q=getAffiliateVideoCase`.
+- **Request:**
+```json
+{
+  "productUrl": "https://s.shopee.vn/2VtbCEdPqj",
+  "shopId": "",
+  "itemId": "",
+  "enrichCreators": true,
+  "includeRelated": false,
+  "pageLimit": 20,
+  "pageOffset": 0,
+  "maxPages": 1,
+  "cookie": "SPC_U=...; SPC_ST=...; csrftoken=...;",
+  "country": "VN",
+  "proxy": "",
+  "accountId": "",
+  "deviceId": ""
+}
+```
+- **Response `data`:**
+```json
+{
+  "httpStatus": 200,
+  "country": "VN",
+  "affiliateDomain": "affiliate.shopee.vn",
+  "resolvedUrl": "https://shopee.vn/opaanlp/1279070079/27472801852",
+  "shopId": "1279070079",
+  "itemId": "27472801852",
+  "count": 3,
+  "hasSeeMore": true,
+  "hasShareEntry": true,
+  "sessionExpired": false,
+  "videos": [
+    {
+      "index": 0,
+      "postId": "2403157332182622",
+      "encodedPostId": "XsYfq6iJCACrx9MBAAAAAA==",
+      "shareUrl": "https://sv.shopee.vn/share-video/XsYfq6iJCACrx9MBAAAAAA==",
+      "mp4Url": "https://down-zl-vn.vod.susercontent.com/api/v4/11110124/mms/vn-11110124-6v8gp-mhexlap2qivgb5.16006711763912293.mp4",
+      "coverUrl": "https://down-tx-vn.img.susercontent.com/vn-11110124-6v8gp-mhexlap2qivgb5_cover",
+      "caption": "#ShopeeCreator #LuotVuiMuaLien #VideohangTieuDung #HangMoiVe #ShopeeVideo",
+      "viewCount": 14771,
+      "likeCount": 3,
+      "commentCount": 3,
+      "creator": {
+        "userId": "",
+        "name": "giaocumontessori.22",
+        "avatar": "vn-11134233-820l4-meiehqqr6cjrca",
+        "avatarUrl": "https://down-vn.img.susercontent.com/file/vn-11134233-820l4-meiehqqr6cjrca",
+        "followerCount": 0
+      }
+    }
+  ]
+}
+```
+- **Notes:**
+  - `enrichCreators: true` concurrently resolves `@username` (`creator.name`), avatar, and `commentCount` from `https://sv.<domain>/share-video/{encodedPostId}` (`__NEXT_DATA__`), since `GetAffiliateVideoCaseQuery` returns `userInfo: null` on web GraphQL.
+  - `getAffiliateVideoCase` returns the top 3 showcase cards (`hasSeeMore: true`). `includeRelated: true` additionally queries `GetNeedReplaceItemRelatedVideoContentQuery` (used by Commission Uplift replace-item flows).
+  - Aliases in `MinSign_Invoke`: `get_product_creator_videos`, `get_affiliate_video_case`, `creator_videos`.

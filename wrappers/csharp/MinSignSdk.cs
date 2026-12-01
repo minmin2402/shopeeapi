@@ -130,6 +130,9 @@ namespace MinSign
         [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
         private static extern IntPtr MinSign_GetAffiliateBilling(IntPtr reqJsonUtf8);
 
+        [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+        private static extern IntPtr MinSign_GetProductCreatorVideos(IntPtr reqJsonUtf8);
+
         private bool _disposed;
 
         /// <summary>
@@ -390,6 +393,9 @@ namespace MinSign
 
         /// <summary>Fetches Affiliate payout billing list and details including MCN fee deductions.</summary>
         public JsonElement GetAffiliateBilling(object request) => CallJsonExport(MinSign_GetAffiliateBilling, request);
+
+        /// <summary>Lists creator videos ("Video tu Nha Sang Tao") for a product URL/shortlink or shopId + itemId.</summary>
+        public JsonElement GetProductCreatorVideos(object request) => CallJsonExport(MinSign_GetProductCreatorVideos, request);
 
         // =====================================================================
         // Group 7: Universal Signed HTTP Gateway (App + Web)

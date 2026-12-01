@@ -603,6 +603,7 @@ export type MinSignAction =
   | "get_affiliate_payment_tax"
   | "get_affiliate_click_report"
   | "get_affiliate_billing"
+  | "get_product_creator_videos"
   | "execute_signed_request"
   | (string & {});
 
@@ -681,6 +682,7 @@ export declare class MinSignClient {
   getAffiliatePaymentTax(req: JsonObject): Promise<JsonObject>;
   getAffiliateClickReport(req: JsonObject): Promise<JsonObject>;
   getAffiliateBilling(req: JsonObject): Promise<JsonObject>;
+  getProductCreatorVideos(req: JsonObject): Promise<JsonObject>;
 
   // Group 7: Universal Signed HTTP Gateway (App + Web)
   executeSignedRequest(req: ExecuteSignedRequestInput): Promise<JsonObject>;

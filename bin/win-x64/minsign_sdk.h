@@ -144,6 +144,7 @@ extern char* MinSign_GetMcnAnalytics(cchar_t* reqJson);
 extern char* MinSign_GetAffiliatePaymentTax(cchar_t* reqJson);
 extern char* MinSign_GetAffiliateClickReport(cchar_t* reqJson);
 extern char* MinSign_GetAffiliateBilling(cchar_t* reqJson);
+extern char* MinSign_GetProductCreatorVideos(cchar_t* reqJson);
 extern char* MinSign_ExecuteSignedRequest(cchar_t* reqJson);
 extern char* MinSign_Invoke(cchar_t* action, cchar_t* reqJson);
 

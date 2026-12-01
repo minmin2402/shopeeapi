@@ -52,6 +52,7 @@ final class MinSignClient
         char* MinSign_GetAffiliatePaymentTax(const char* reqJson);
         char* MinSign_GetAffiliateClickReport(const char* reqJson);
         char* MinSign_GetAffiliateBilling(const char* reqJson);
+        char* MinSign_GetProductCreatorVideos(const char* reqJson);
         char* MinSign_Invoke(const char* action, const char* reqJson);
         void  MinSign_Free(char* ptr);
     C;
@@ -867,6 +868,17 @@ final class MinSignClient
     public function getAffiliateBilling(array $request): array
     {
         return $this->callDirectJson('MinSign_GetAffiliateBilling', $request);
+    }
+
+    /**
+     * List creator videos ("Video tu Nha Sang Tao") for a Shopee product URL/shortlink or shopId + itemId.
+     *
+     * @param array<string, mixed> $request
+     * @return array<string, mixed>
+     */
+    public function getProductCreatorVideos(array $request): array
+    {
+        return $this->callDirectJson('MinSign_GetProductCreatorVideos', $request);
     }
 
     // =========================================================================

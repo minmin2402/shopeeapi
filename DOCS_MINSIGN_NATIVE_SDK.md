@@ -101,6 +101,7 @@ Tất cả các hàm đều có thể gọi trực tiếp qua hàm C-ABI riêng 
 | | `MinSign_BuffVideoBatch(json)` | `buff_video_batch` | Khởi chạy **Goroutine Worker Pool đa luồng ngay trong DLL** để đẩy `targetViews` lượt xem song song với danh sách `proxies[]` và `cookies[]` xoay vòng tự động. |
 | | `MinSign_GetVideoDetail(json)` | `get_video_detail` | Lấy thông tin chi tiết 1 bài đăng Shopee Video (lượt xem hiện tại, tim, bình luận, tác giả, `mp4Url`, `viewToken`). |
 | | `MinSign_GetShopVideos(json)` | `get_shop_videos` | **[MỚI v1.1 — Chuyên Dụng Affiliate]** Lấy **danh sách toàn bộ Video của Shop** (`shopUrl` / `shopId` / `username` $\rightarrow$ tự động giải mã sang kênh Shopee Video `userId` + quét `/api/v2/timeline/me` hỗ trợ lật nhiều trang `maxPages`). Trả sẵn link `.mp4` CDN gốc không watermark (`mp4Url`), lượt xem/tim/comment và danh sách SP gắn giỏ vàng (`attachedProducts[]`)! |
+| | `MinSign_GetProductCreatorVideos(json)` | `get_product_creator_videos` | **[MỚI v2.2 — Affiliate Video Showcase]** Liệt kê **Video từ Nhà Sáng Tạo** gắn trên 1 sản phẩm (`productUrl` / link rút gọn `s.shopee.*` / `shopId` + `itemId`) qua `GetAffiliateVideoCaseQuery`. Trả về danh sách video kèm `viewCount`, `likeCount`, `commentCount`, `@creator.name`, `shareUrl`, `mp4Url`, `caption`, và cờ `enrichCreators: true` để tự động làm giàu tên kênh `@username` từ `share-video`. |
 | | `MinSign_GetChannelAndHashtagVideos(json)` | `get_channel_and_hashtag_videos` | Quét danh sách toàn bộ video của 1 Kênh người dùng (`mode: "channel"`) hoặc theo Hashtag (`mode: "hashtag"`). |
 | **5. Buff View / Mắt Shopee Live** | `MinSign_GetLiveSessionDetail(json)` | `get_live_session_detail` | **[MỚI v1.4]** Giải link Shopee Live (`live.shopee.*` / `shp.ee`) hoặc `sessionId` $\rightarrow$ ký & gọi `joinv2` + `play_url_list` trả `roomId`, `viewerCount`, `memberCnt`, `usersig`, `playUrls`. |
 | | `MinSign_BuffLiveView(json)` | `buff_live_view` | **[MỚI v1.4]** Thực thi 1 phiên xem Live trọn vẹn: `joinv2` $\rightarrow$ kéo FLV/HLS stream $\rightarrow$ WebSocket `wss://live-ws.<dom>/im/v1/comet` gửi Wire Protobuf `HB_REQ` (`type=1000`) $\rightarrow$ `SZTracker` `reportPB` (`10002`/`10003`/`10007`) $\rightarrow$ `like`/`exit`. |
@@ -156,6 +157,62 @@ Chỉ cần truyền `shopUrl`, `shopId` hoặc `username` của Shop — SDK s�
   - `views`, `likes`, `comments`, `shares`
   - `attachedProducts[]`: Danh sách sản phẩm đang gắn trong giỏ hàng vàng của video đó (`shopId`, `itemId`, `name`, `productUrl`) để hệ thống Affiliate sao chép gắn giỏ ngay lập tức!
   - *(Lưu ý: Endpoint `/api/v2/timeline/me` của Shopee Video yêu cầu truyền `cookie` tài khoản Shopee bất kỳ đang đăng nhập để xem toàn bộ danh sách video kênh).*
+
+### C. API Liệt Kê Video Nhà Sáng Tạo Gắn Trên Sản Phẩm (`get_product_creator_videos`) — *MỚI v2.2*
+Phục vụ các hệ thống **Affiliate / Seeding / Tham Khảo Video Top Đầu** muốn lấy danh sách **"Video từ Nhà Sáng Tạo"** hiển thị trên màn hình chi tiết sản phẩm (khi bấm **Chia sẻ → Video từ Nhà Sáng Tạo**). Hỗ trợ truyền trực tiếp link sản phẩm đầy đủ, link rút gọn `https://s.shopee.*` hoặc cặp `shopId` + `itemId`:
+
+- **Input JSON (`MinSign_GetProductCreatorVideos`):**
+  ```json
+  {
+    "productUrl": "https://s.shopee.vn/2VtbCEdPqj",
+    "shopId": "",
+    "itemId": "",
+    "enrichCreators": true,
+    "includeRelated": false,
+    "cookie": "SPC_U=...; SPC_ST=...; csrftoken=...;",
+    "country": "VN",
+    "proxy": ""
+  }
+  ```
+- **Giải thích tham số:**
+  - `productUrl` (`string`): Nhận bất kỳ URL sản phẩm Shopee nào, kể cả shortlink Affiliate `https://s.shopee.vn/...` (SDK tự giải 1 hop qua `/opaanlp/{shop}/{item}` để tách `shopId` & `itemId`). Có thể bỏ trống nếu đã truyền sẵn `shopId` & `itemId`.
+  - `cookie` (`string`, *Bắt buộc*): Cookie tài khoản Affiliate/Shopee còn sống (`SPC_U` + `SPC_ST`) để gọi `GetAffiliateVideoCaseQuery` (`affiliate.shopee.<domain>/api/v3/gql?q=getAffiliateVideoCase`). Nếu Cookie hết hạn, phản hồi trả sẵn `"sessionExpired": true`.
+  - `enrichCreators` (`bool`, khuyên bật `true`): Do GraphQL web mặc định trả `userInfo: null`, khi bật cờ này SDK tự động đọc song song `__NEXT_DATA__` từ trang `https://sv.shopee.<dom>/share-video/{encodedPostId}` để điền đầy đủ `creator.name` (`@username`), `creator.avatarUrl`, `commentCount` và fallback `mp4Url`.
+  - `includeRelated` (`bool`, mặc định `false`): Gọi thêm `GetNeedReplaceItemRelatedVideoContentQuery` (phân trang `pageLimit`, `pageOffset`, `maxPages`) dành cho luồng thay thế sản phẩm Affiliate khi áp dụng.
+- **Dữ liệu trả về (`data`):**
+  ```json
+  {
+    "httpStatus": 200,
+    "country": "VN",
+    "resolvedUrl": "https://shopee.vn/opaanlp/1279070079/27472801852",
+    "shopId": "1279070079",
+    "itemId": "27472801852",
+    "count": 3,
+    "hasSeeMore": true,
+    "videos": [
+      {
+        "index": 0,
+        "postId": "2403157332182622",
+        "encodedPostId": "XsYfq6iJCACrx9MBAAAAAA==",
+        "shareUrl": "https://sv.shopee.vn/share-video/XsYfq6iJCACrx9MBAAAAAA==",
+        "mp4Url": "https://down-zl-vn.vod.susercontent.com/api/v4/11110124/mms/vn-11110124-6v8gp-mhexlap2qivgb5.16006711763912293.mp4",
+        "coverUrl": "https://down-tx-vn.img.susercontent.com/vn-11110124-6v8gp-mhexlap2qivgb5_cover",
+        "caption": "#ShopeeCreator #LuotVuiMuaLien #VideohangTieuDung #HangMoiVe #ShopeeVideo",
+        "viewCount": 14771,
+        "likeCount": 3,
+        "commentCount": 3,
+        "creator": {
+          "userId": "",
+          "name": "giaocumontessori.22",
+          "avatar": "vn-11134233-820l4-meiehqqr6cjrca",
+          "avatarUrl": "https://down-vn.img.susercontent.com/file/vn-11134233-820l4-meiehqqr6cjrca",
+          "followerCount": 0
+        }
+      }
+    ]
+  }
+  ```
+  - *(Lưu ý kỹ thuật: Query `getAffiliateVideoCase` mặc định trả tối đa **3 video top đầu** kèm cờ `"hasSeeMore": true` & `"pageContext"`; luồng phân trang mở rộng trên App gọi `sv.shopee.*/api/v2/timeline/unify/common` nên chịu kiểm soát Anti-Fraud theo phiên thiết bị/Proxy.)*
 
 ---
 

@@ -65,6 +65,7 @@ public:
         fnGetAffiliatePaymentTax_        = loadSymbol<Fn1>("MinSign_GetAffiliatePaymentTax");
         fnGetAffiliateClickReport_       = loadSymbol<Fn1>("MinSign_GetAffiliateClickReport");
         fnGetAffiliateBilling_           = loadSymbol<Fn1>("MinSign_GetAffiliateBilling");
+        fnGetProductCreatorVideos_       = loadSymbol<Fn1>("MinSign_GetProductCreatorVideos");
 
         if (!fnInit_ || !fnInvoke_ || !fnFree_) {
             closeLibrary();
@@ -161,6 +162,7 @@ public:
     std::string getAffiliatePaymentTax(const std::string& reqJson) const { return callExport(fnGetAffiliatePaymentTax_, "get_affiliate_payment_tax", reqJson); }
     std::string getAffiliateClickReport(const std::string& reqJson) const { return callExport(fnGetAffiliateClickReport_, "get_affiliate_click_report", reqJson); }
     std::string getAffiliateBilling(const std::string& reqJson) const { return callExport(fnGetAffiliateBilling_, "get_affiliate_billing", reqJson); }
+    std::string getProductCreatorVideos(const std::string& reqJson) const { return callExport(fnGetProductCreatorVideos_, "get_product_creator_videos", reqJson); }
 
     // Group 7: Universal Signed HTTP Gateway (App + Web via clientType)
     std::string executeSignedRequest(const std::string& reqJson) const { return invoke("execute_signed_request", reqJson); }
@@ -222,6 +224,7 @@ private:
     Fn1 fnGetAffiliatePaymentTax_        = nullptr;
     Fn1 fnGetAffiliateClickReport_       = nullptr;
     Fn1 fnGetAffiliateBilling_           = nullptr;
+    Fn1 fnGetProductCreatorVideos_       = nullptr;
 
     std::string initResponse_;
 

@@ -1,18 +1,18 @@
 🌐 **ภาษา:** [English](README.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh.md)
 
-# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.1.0)
+# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.2.0)
 
-[![Release](https://img.shields.io/badge/Release-v2.1.0%20%C2%B7%2054%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v2.2.0%20%C2%B7%2054%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
 [![Wrappers](https://img.shields.io/badge/7%20%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2-Python%20%7C%20Node%2FTS%20%7C%20C%23%20%7C%20C%2B%2B%20%7C%20PHP%20%7C%20Go%20%7C%20Java-10B981?style=for-the-badge)](./docs/QUICKSTART_BY_LANGUAGE.md)
 [![Shopee Regions](https://img.shields.io/badge/8%20%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8%20Shopee-VN%20%7C%20ID%20%7C%20TH%20%7C%20MY%20%7C%20PH%20%7C%20SG%20%7C%20TW%20%7C%20BR-EE4D2D?style=for-the-badge)](#รองรับ-8-ตลาด-shopee)
 [![Dual Signer](https://img.shields.io/badge/Dual%20Signer-App%20Mobile%20%2B%20Web%20Chrome%20131-2563EB?style=for-the-badge)](#สถาปัตยกรรม-dual-signing)
 [![Get X-API-Key](https://img.shields.io/badge/%E0%B8%A3%E0%B8%B1%E0%B8%9A%20X--API--Key-vip--sign.minmintool.site-F59E0B?style=for-the-badge)](https://vip-sign.minmintool.site)
 
-**ไลบรารีเนทีฟ Windows x64 C-ABI ไฟล์เดียว (`minsign_sdk.dll`) — ครบเครื่อง 54 API สำหรับ Shopee, MCN และ Shopee Affiliate พร้อม Wrapper ทางการ 7 ภาษา รองรับ 8 ประเทศ และระบบเซ็นลายเซ็นคู่ (App Mobile UniDBG + Web Chrome 131)**
+**ไลบรารีเนทีฟ Windows x64 C-ABI ไฟล์เดียว (`minsign_sdk.dll`) — ครบเครื่อง 55 API สำหรับ Shopee, MCN และ Shopee Affiliate พร้อม Wrapper ทางการ 7 ภาษา รองรับ 8 ประเทศ และระบบเซ็นลายเซ็นคู่ (App Mobile UniDBG + Web Chrome 131)**
 
 ไม่ต้องเปิดเบราว์เซอร์ ไม่ต้องรันอีมูเลเตอร์ และไม่ต้องปวดหัวกับสคริปต์กันบอท สร้างระบบดึงข้อมูลสินค้า Shopee ความเร็วสูง บอท Affiliate ค่าคอมสูง ระบบจัดการ MCN และตอบรับคำเชิญอัตโนมัติ ระบบ Shopee Live / Shopee Video และค้นหาสินค้าด้วยภาพได้ทันทีจาก **Python, Node.js/TypeScript, C#, C++, PHP 8+ FFI, Go หรือ Java JNA** ผ่าน DLL ไฟล์เดียวที่มาพร้อม `uTLS` เนทีฟ, คลังอุปกรณ์ Android ประจำบัญชี (`devices_vault.json`) และ Go Worker Pool แบบมัลติเธรด
 
-> 📚 **ศูนย์เอกสาร:** [คู่มือ JSON ครบ 54 API (EN)](./docs/API_REFERENCE.md) · [เริ่มต้นใช้งาน 7 ภาษา (EN)](./docs/QUICKSTART_BY_LANGUAGE.md) · [สูตรสำเร็จงานอัตโนมัติ (EN)](./docs/USE_CASES_AND_PLAYBOOKS.md) · [ประวัติเวอร์ชัน](./CHANGELOG.md)
+> 📚 **ศูนย์เอกสาร:** [คู่มือ JSON ครบ 55 API (EN)](./docs/API_REFERENCE.md) · [เริ่มต้นใช้งาน 7 ภาษา (EN)](./docs/QUICKSTART_BY_LANGUAGE.md) · [สูตรสำเร็จงานอัตโนมัติ (EN)](./docs/USE_CASES_AND_PLAYBOOKS.md) · [ประวัติเวอร์ชัน](./CHANGELOG.md)
 
 ---
 
@@ -22,7 +22,7 @@
 
 ```mermaid
 flowchart LR
-    A["แอปของคุณ<br/>Python · Node/TS · C# · C++<br/>PHP FFI · Go · Java JNA"] -->|UTF-8 JSON C-ABI| B["minsign_sdk.dll (v2.1.0)<br/>54 APIs · 58 ฟังก์ชัน C-ABI<br/>uTLS · Go Worker Pool · Device Vault"]
+    A["แอปของคุณ<br/>Python · Node/TS · C# · C++<br/>PHP FFI · Go · Java JNA"] -->|UTF-8 JSON C-ABI| B["minsign_sdk.dll (v2.2.0)<br/>55 APIs · 59 ฟังก์ชัน C-ABI<br/>uTLS · Go Worker Pool · Device Vault"]
     B -->|X-API-Key<br/>App UniDBG & Web Chrome 131| C["MinSign Cloud Signer<br/>vip-sign.minmintool.site<br/>x-sap-ri · x-sap-sec · af-ac-enc-sz-token"]
     C -->|ลายเซ็นความปลอดภัย| B
     B -->|เชื่อมต่อตรงผ่าน Proxy ของคุณ<br/>HTTP / SOCKS5| D["8 ตลาด Shopee<br/>VN · ID · TH · MY<br/>PH · SG · TW · BR"]
@@ -30,7 +30,7 @@ flowchart LR
 
 ---
 
-## สร้างอะไรได้บ้างด้วย v2.1.0?
+## สร้างอะไรได้บ้างด้วย v2.2.0?
 
 <table>
   <tr>
@@ -96,7 +96,7 @@ flowchart LR
 1. เข้าไปที่ **[https://vip-sign.minmintool.site](https://vip-sign.minmintool.site)** (รองรับภาษาไทย, อังกฤษ และเวียดนาม)
 2. สมัครสมาชิกหรือเข้าสู่ระบบด้วย Google
 3. เติมเงินแบบ **Pay-As-You-Go** หรือเลือกแพ็กเกจรายเดือน (**Basic / Pro / VIP**) แล้วคัดลอก **`X-API-Key`** จากเมนู **API Keys**
-4. นำ `X-API-Key` ไปกำหนดใน `MinSignClient` เพื่อใช้งานครบทั้ง 54 API ได้ทันที
+4. นำ `X-API-Key` ไปกำหนดใน `MinSignClient` เพื่อใช้งานครบทั้ง 55 API ได้ทันที
 
 ---
 
@@ -169,9 +169,9 @@ Console.WriteLine(flashSale.GetRawText());
 
 ---
 
-## ตารางอ้างอิงครบทั้ง 54 API (`minsign_sdk.dll` v2.1.0)
+## ตารางอ้างอิงครบทั้ง 55 API (`minsign_sdk.dll` v2.2.0)
 
-> นอกเหนือจาก **54 Action API** ด้านล่าง DLL ยังมี **4 ฟังก์ชันแกนหลัก C-ABI** ได้แก่ `MinSign_Init`, `MinSign_Version`, `MinSign_Invoke` และ `MinSign_Free` (**รวม 58 C-ABI Exports**) ดูโครงสร้าง JSON อย่างละเอียดที่ [**`docs/API_REFERENCE.md`**](./docs/API_REFERENCE.md)
+> นอกเหนือจาก **54 Action API** ด้านล่าง DLL ยังมี **4 ฟังก์ชันแกนหลัก C-ABI** ได้แก่ `MinSign_Init`, `MinSign_Version`, `MinSign_Invoke` และ `MinSign_Free` (**รวม 59 C-ABI Exports**) ดูโครงสร้าง JSON อย่างละเอียดที่ [**`docs/API_REFERENCE.md`**](./docs/API_REFERENCE.md)
 
 ### 1. ระบบ, คลังอุปกรณ์ & Dual Signing (7 API)
 
@@ -266,6 +266,7 @@ Console.WriteLine(flashSale.GetRawText());
 | 52 | **`get_affiliate_payment_tax`** | **`MinSign_GetAffiliatePaymentTax`** | **ตรวจสอบบัญชีธนาคาร เลขประจำตัวผู้เสียภาษี TIN/CCCD และอัตราภาษี EWT/VAT** | **ใช้** | **`v2.1`** |
 | 53 | **`get_affiliate_click_report`** | **`MinSign_GetAffiliateClickReport`** | **ดึงรายงานการคลิกลิงก์ Affiliate (`/api/v1/click_report/list`)** | **ใช้** | **`v2.1`** |
 | 54 | **`get_affiliate_billing`** | **`MinSign_GetAffiliateBilling`** | **ดึงบิลการจ่ายเงิน Affiliate และรายละเอียดค่าธรรมเนียม MCN ที่ถูกหัก** | **ใช้** | **`v2.1`** |
+| 55 | **`get_product_creator_videos`** (`creator_videos`) | **`MinSign_GetProductCreatorVideos`** | **ดึงรายการวิดีโอครีเอเตอร์บนสินค้า (`s.shopee.*` / `itemId`): ยอดวิว, ไลก์, คอมเมนต์, `@creator`, `mp4Url`** | **ใช้** | **`v2.2`** |
 
 ---
 

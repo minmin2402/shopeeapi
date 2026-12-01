@@ -6,6 +6,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2.2.0] — 2026-12-01
+
+### Minor Feature Release — 55 Production APIs (Product Creator Video Showcase)
+
+#### Added — Product Creator Video Showcase (`affiliate.shopee.*` + `sv.shopee.*`)
+- **`get_product_creator_videos` (`MinSign_GetProductCreatorVideos`)**: Lists **"Video từ Nhà Sáng Tạo"** (creator showcase videos) attached to a Shopee product (`productUrl` including `s.shopee.*` shortlinks, `/opaanlp/{shop}/{item}`, `/product/{shop}/{item}`, or explicit `shopId` + `itemId`).
+  - Automatically resolves shortlinks in 1 hop (`okhttp` UA to bypass JS redirect pages on `s.shopee.*`).
+  - Executes `GetAffiliateVideoCaseQuery` (`affiliate.shopee.<domain>/api/v3/gql?q=getAffiliateVideoCase`) with normalized `viewCount`, `likeCount`, `caption`, `coverUrl`, `shareUrl`, and direct CDN `mp4Url` extracted from `landingData`.
+  - Supports `enrichCreators: true` to concurrently fetch `__NEXT_DATA__` from `sv.shopee.<domain>/share-video/{encodedPostId}` and populate `creator.name` (`@username`), `creator.avatarUrl`, `commentCount`, and fallback `mp4Url`.
+  - Supports `includeRelated: true` (`GetNeedReplaceItemRelatedVideoContentQuery`) with GraphQL `Long` string pagination (`limit`, `offset`) and detects expired sessions (`30001`/`30002` `"no login"` / `"cookie incorrect"`).
+
+#### Changed
+- Updated all 7 official language wrappers (`Python`, `Node.js/TS`, `C#`, `C++17`, `PHP 8 FFI`, `Go`, `Java JNA`), 5-language READMEs, `docs/API_REFERENCE.md`, and `DOCS_MINSIGN_NATIVE_SDK.md`.
+- Rebuilt `minsign_sdk.dll` (`v2.2.0`, 55 Action APIs / 59 C-ABI exports), `minsign_sdk.h`, and `minsign-buff-engine`.
+
+---
+
 ## [2.1.0] — 2026-11-27
 
 ### Minor Feature Release — 54 Production APIs (+10 MCN, Invitation Accept `acp` & Affiliate Center APIs)

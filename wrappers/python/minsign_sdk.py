@@ -48,6 +48,7 @@ class MinSignClient:
         "MinSign_GetAffiliatePaymentTax",
         "MinSign_GetAffiliateClickReport",
         "MinSign_GetAffiliateBilling",
+        "MinSign_GetProductCreatorVideos",
     )
 
     def __init__(
@@ -1577,6 +1578,47 @@ class MinSignClient:
                 "country": country,
                 "proxy": proxy,
             },
+        )["data"]
+
+    def get_product_creator_videos(
+        self,
+        cookie: CookieInput,
+        product_url: str = "",
+        shop_id: str = "",
+        item_id: str = "",
+        enrich_creators: bool = True,
+        include_related: bool = False,
+        page_limit: int = 20,
+        page_offset: int = 0,
+        max_pages: int = 1,
+        bff_meta: Optional[Dict[str, Any]] = None,
+        country: str = "",
+        proxy: str = "",
+        account_id: str = "",
+        device_id: str = "",
+    ) -> Dict[str, Any]:
+        """List creator videos ('Video tu Nha Sang Tao') for a product URL/shortlink or shopId + itemId."""
+        payload: Dict[str, Any] = {
+            "cookie": cookie,
+            "productUrl": product_url,
+            "shopId": shop_id,
+            "itemId": item_id,
+            "enrichCreators": enrich_creators,
+            "includeRelated": include_related,
+            "pageLimit": page_limit,
+            "pageOffset": page_offset,
+            "maxPages": max_pages,
+            "country": country,
+            "proxy": proxy,
+            "accountId": account_id,
+            "deviceId": device_id,
+        }
+        if bff_meta is not None:
+            payload["bffMeta"] = bff_meta
+        return self._call_export(
+            "MinSign_GetProductCreatorVideos",
+            "get_product_creator_videos",
+            payload,
         )["data"]
 
     # =========================================================================
