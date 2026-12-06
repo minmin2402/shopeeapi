@@ -1,8 +1,8 @@
 🌐 **ภาษา:** [English](README.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh.md)
 
-# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.2.0)
+# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.2.1)
 
-[![Release](https://img.shields.io/badge/Release-v2.2.0%20%C2%B7%2054%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v2.2.1%20%C2%B7%2054%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
 [![Wrappers](https://img.shields.io/badge/7%20%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2-Python%20%7C%20Node%2FTS%20%7C%20C%23%20%7C%20C%2B%2B%20%7C%20PHP%20%7C%20Go%20%7C%20Java-10B981?style=for-the-badge)](./docs/QUICKSTART_BY_LANGUAGE.md)
 [![Shopee Regions](https://img.shields.io/badge/8%20%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8%20Shopee-VN%20%7C%20ID%20%7C%20TH%20%7C%20MY%20%7C%20PH%20%7C%20SG%20%7C%20TW%20%7C%20BR-EE4D2D?style=for-the-badge)](#รองรับ-8-ตลาด-shopee)
 [![Dual Signer](https://img.shields.io/badge/Dual%20Signer-App%20Mobile%20%2B%20Web%20Chrome%20131-2563EB?style=for-the-badge)](#สถาปัตยกรรม-dual-signing)
@@ -22,7 +22,7 @@
 
 ```mermaid
 flowchart LR
-    A["แอปของคุณ<br/>Python · Node/TS · C# · C++<br/>PHP FFI · Go · Java JNA"] -->|UTF-8 JSON C-ABI| B["minsign_sdk.dll (v2.2.0)<br/>55 APIs · 59 ฟังก์ชัน C-ABI<br/>uTLS · Go Worker Pool · Device Vault"]
+    A["แอปของคุณ<br/>Python · Node/TS · C# · C++<br/>PHP FFI · Go · Java JNA"] -->|UTF-8 JSON C-ABI| B["minsign_sdk.dll (v2.2.1)<br/>55 APIs · 59 ฟังก์ชัน C-ABI<br/>uTLS · Go Worker Pool · Device Vault"]
     B -->|X-API-Key<br/>App UniDBG & Web Chrome 131| C["MinSign Cloud Signer<br/>vip-sign.minmintool.site<br/>x-sap-ri · x-sap-sec · af-ac-enc-sz-token"]
     C -->|ลายเซ็นความปลอดภัย| B
     B -->|เชื่อมต่อตรงผ่าน Proxy ของคุณ<br/>HTTP / SOCKS5| D["8 ตลาด Shopee<br/>VN · ID · TH · MY<br/>PH · SG · TW · BR"]
@@ -30,7 +30,7 @@ flowchart LR
 
 ---
 
-## สร้างอะไรได้บ้างด้วย v2.2.0?
+## สร้างอะไรได้บ้างด้วย v2.2.1?
 
 <table>
   <tr>
@@ -169,7 +169,7 @@ Console.WriteLine(flashSale.GetRawText());
 
 ---
 
-## ตารางอ้างอิงครบทั้ง 55 API (`minsign_sdk.dll` v2.2.0)
+## ตารางอ้างอิงครบทั้ง 55 API (`minsign_sdk.dll` v2.2.1)
 
 > นอกเหนือจาก **54 Action API** ด้านล่าง DLL ยังมี **4 ฟังก์ชันแกนหลัก C-ABI** ได้แก่ `MinSign_Init`, `MinSign_Version`, `MinSign_Invoke` และ `MinSign_Free` (**รวม 59 C-ABI Exports**) ดูโครงสร้าง JSON อย่างละเอียดที่ [**`docs/API_REFERENCE.md`**](./docs/API_REFERENCE.md)
 

@@ -1,8 +1,8 @@
 🌐 **Languages:** [English](README.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh.md)
 
-# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.2.0)
+# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.2.1)
 
-[![Release](https://img.shields.io/badge/Release-v2.2.0%20%C2%B7%2055%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v2.2.1%20%C2%B7%2055%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
 [![Wrappers](https://img.shields.io/badge/7%20Languages-Python%20%7C%20Node%2FTS%20%7C%20C%23%20%7C%20C%2B%2B%20%7C%20PHP%20%7C%20Go%20%7C%20Java-10B981?style=for-the-badge)](./docs/QUICKSTART_BY_LANGUAGE.md)
 [![Shopee Regions](https://img.shields.io/badge/8%20Shopee%20Regions-VN%20%7C%20ID%20%7C%20TH%20%7C%20MY%20%7C%20PH%20%7C%20SG%20%7C%20TW%20%7C%20BR-EE4D2D?style=for-the-badge)](#supported-shopee-regions)
 [![Dual Signer](https://img.shields.io/badge/Dual%20Signer-App%20Mobile%20%2B%20Web%20Chrome%20131-2563EB?style=for-the-badge)](#dual-signing-architecture)
@@ -22,7 +22,7 @@ Every Shopee HTTP/WebSocket call runs **directly from your machine through your 
 
 ```mermaid
 flowchart LR
-    A["Your App<br/>Python · Node/TS · C# · C++<br/>PHP FFI · Go · Java JNA"] -->|UTF-8 JSON C-ABI| B["minsign_sdk.dll (v2.2.0)<br/>55 APIs · 59 C-ABI Exports<br/>uTLS · Go Worker Pool · Device Vault"]
+    A["Your App<br/>Python · Node/TS · C# · C++<br/>PHP FFI · Go · Java JNA"] -->|UTF-8 JSON C-ABI| B["minsign_sdk.dll (v2.2.1)<br/>55 APIs · 59 C-ABI Exports<br/>uTLS · Go Worker Pool · Device Vault"]
     B -->|X-API-Key<br/>App UniDBG & Web Chrome 131| C["MinSign Cloud Signer<br/>vip-sign.minmintool.site<br/>x-sap-ri · x-sap-sec · af-ac-enc-sz-token"]
     C -->|Dynamic Signatures| B
     B -->|Direct Traffic via Your Proxy<br/>HTTP / SOCKS5| D["8 Shopee Regions<br/>VN · ID · TH · MY<br/>PH · SG · TW · BR"]
@@ -256,7 +256,7 @@ int main() {
 
 ---
 
-## Complete 55-API Reference (`minsign_sdk.dll` v2.2.0)
+## Complete 55-API Reference (`minsign_sdk.dll` v2.2.1)
 
 > In addition to the **55 Action APIs** below, the DLL exports **4 core C-ABI lifecycle/dispatch functions**: `MinSign_Init`, `MinSign_Version`, `MinSign_Invoke`, and `MinSign_Free` (**59 total C-ABI exports**). Full request/response JSON schemas are documented in [**`docs/API_REFERENCE.md`**](./docs/API_REFERENCE.md).
 
@@ -377,7 +377,7 @@ int main() {
 ```text
 shopeeapi/
 ├── bin/win-x64/
-│   ├── minsign_sdk.dll                    # Native Windows x64 Core Library (v2.2.0 — 59 C-ABI Exports)
+│   ├── minsign_sdk.dll                    # Native Windows x64 Core Library (v2.2.1 — 59 C-ABI Exports)
 │   └── minsign_sdk.h                      # Generated C Header
 ├── include/
 │   └── minsign_sdk.h                      # Standard C / C++ Header
@@ -411,7 +411,7 @@ shopeeapi/
 │   ├── API_REFERENCE.md                   # Detailed JSON Contracts for All 55 APIs
 │   ├── QUICKSTART_BY_LANGUAGE.md          # Setup, Architecture & Runnable Snippets (7 Languages)
 │   └── USE_CASES_AND_PLAYBOOKS.md         # End-to-End Production Automation Recipes
-├── CHANGELOG.md                           # Full Version History (v1.0.0 -> v2.2.0)
+├── CHANGELOG.md                           # Full Version History (v1.0.0 -> v2.2.1)
 ├── DOCS_MINSIGN_NATIVE_SDK.md             # Detailed Technical Manual (Vietnamese)
 ├── DOCS_TIM_SAN_PHAM_BANG_ANH.md          # Visual Search & AI Crop Guide (Vietnamese)
 ├── TERMS_OF_SERVICE.md                    # Legal Terms & Disclaimer
@@ -429,7 +429,7 @@ shopeeapi/
 - **[`docs/API_REFERENCE.md`](./docs/API_REFERENCE.md)** — Complete request/response JSON contracts for all 55 APIs, error envelope format, proxy & cookie rules.
 - **[`docs/QUICKSTART_BY_LANGUAGE.md`](./docs/QUICKSTART_BY_LANGUAGE.md)** — Installation, `x64` requirements, `MinSign_Free` memory safety, and runnable code for all 7 languages.
 - **[`docs/USE_CASES_AND_PLAYBOOKS.md`](./docs/USE_CASES_AND_PLAYBOOKS.md)** — End-to-end production blueprints (Multi-Region Price Monitor, High-Commission Affiliate Bot, Live Bag Pipeline, Visual Sourcing, Video Auto-Uploader).
-- **[`CHANGELOG.md`](./CHANGELOG.md)** — Complete release notes from `v1.0.0` through `v2.2.0`.
+- **[`CHANGELOG.md`](./CHANGELOG.md)** — Complete release notes from `v1.0.0` through `v2.2.1`.
 - **[`DOCS_MINSIGN_NATIVE_SDK.md`](./DOCS_MINSIGN_NATIVE_SDK.md)** — Deep-dive technical handbook in Vietnamese.
 
 ---

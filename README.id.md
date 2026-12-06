@@ -1,8 +1,8 @@
 🌐 **Bahasa:** [English](README.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh.md)
 
-# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.2.0)
+# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.2.1)
 
-[![Release](https://img.shields.io/badge/Release-v2.2.0%20%C2%B7%2054%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v2.2.1%20%C2%B7%2054%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
 [![Wrappers](https://img.shields.io/badge/7%20Bahasa-Python%20%7C%20Node%2FTS%20%7C%20C%23%20%7C%20C%2B%2B%20%7C%20PHP%20%7C%20Go%20%7C%20Java-10B981?style=for-the-badge)](./docs/QUICKSTART_BY_LANGUAGE.md)
 [![Shopee Regions](https://img.shields.io/badge/8%20Negara%20Shopee-VN%20%7C%20ID%20%7C%20TH%20%7C%20MY%20%7C%20PH%20%7C%20SG%20%7C%20TW%20%7C%20BR-EE4D2D?style=for-the-badge)](#8-wilayah-shopee-yang-didukung)
 [![Dual Signer](https://img.shields.io/badge/Dual%20Signer-App%20Mobile%20%2B%20Web%20Chrome%20131-2563EB?style=for-the-badge)](#arsitektur-dual-signing)
@@ -22,7 +22,7 @@ Seluruh trafik HTTP/WebSocket ke Shopee berjalan **langsung dari mesin Anda mela
 
 ```mermaid
 flowchart LR
-    A["Aplikasi Anda<br/>Python · Node/TS · C# · C++<br/>PHP FFI · Go · Java JNA"] -->|UTF-8 JSON C-ABI| B["minsign_sdk.dll (v2.2.0)<br/>55 API · 59 Ekspor C-ABI<br/>uTLS · Go Worker Pool · Device Vault"]
+    A["Aplikasi Anda<br/>Python · Node/TS · C# · C++<br/>PHP FFI · Go · Java JNA"] -->|UTF-8 JSON C-ABI| B["minsign_sdk.dll (v2.2.1)<br/>55 API · 59 Ekspor C-ABI<br/>uTLS · Go Worker Pool · Device Vault"]
     B -->|X-API-Key<br/>App UniDBG & Web Chrome 131| C["MinSign Cloud Signer<br/>vip-sign.minmintool.site<br/>x-sap-ri · x-sap-sec · af-ac-enc-sz-token"]
     C -->|Tanda Tangan Dinamis| B
     B -->|Trafik Langsung via Proxy Anda<br/>HTTP / SOCKS5| D["8 Negara Shopee<br/>VN · ID · TH · MY<br/>PH · SG · TW · BR"]
@@ -30,7 +30,7 @@ flowchart LR
 
 ---
 
-## Apa yang Bisa Anda Bangun dengan v2.2.0?
+## Apa yang Bisa Anda Bangun dengan v2.2.1?
 
 <table>
   <tr>
@@ -165,7 +165,7 @@ Console.WriteLine(ratings.GetRawText());
 
 ---
 
-## Ringkasan Lengkap 55 API (`minsign_sdk.dll` v2.2.0)
+## Ringkasan Lengkap 55 API (`minsign_sdk.dll` v2.2.1)
 
 > Selain **54 Action API** di bawah ini, DLL mengekspor **4 fungsi inti C-ABI**: `MinSign_Init`, `MinSign_Version`, `MinSign_Invoke`, `MinSign_Free` (**total 59 ekspor C-ABI**). Kontrak JSON lengkap tersedia di [**`docs/API_REFERENCE.md`**](./docs/API_REFERENCE.md).
 

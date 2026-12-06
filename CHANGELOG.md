@@ -6,6 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2.2.1] — 2026-12-06
+
+### Hotfix — Shopee Live `joinv2` HTTP 500 & WebSocket Comet Aegis Auth
+
+#### Fixed
+- **`get_live_session_detail` / `buff_live_view` / `buff_live_batch` (`live_viewer.go`)**:
+  - Removed empty-string `"from_source_info": ""` and `"location": ""` fields from the `POST /api/v1/session/{id}/joinv2` JSON payload (Shopee's backend rejects empty-string values for those object fields with `HTTP 500` empty body).
+  - Signed the `wss://live-ws.<domain>/im/v1/comet` HTTP/1.1 WebSocket Upgrade handshake with `X-Livestreaming-Auth` + `time-type` + `X-Livestreaming-Source: shopee` via shared `signLiveAegisAuth(...)` helper, fixing `ws upgrade HTTP 403 (err_code: 7913016 ErrorSVFailed)` so binary Protobuf `HB_REQ (1000)` / `CONF_RSP (2003)` sessions connect with `HTTP 101 Switching Protocols`.
+  - Pre-mints `GetRiskToken` before `joinv2` if the device profile has no cached `SzRiskToken` yet so both `X-LS-SZ-TOKEN` and `af-ac-enc-sz-token` are attached on the very first `joinv2` call, and aligned fallback Android `User-Agent` strings to `appver=38338 platform=native_android`.
+
+#### Changed
+- Rebuilt `bin/win-x64/minsign_sdk.dll` (`v2.2.1`), `bin/win-x64/minsign_sdk.h`, and `include/minsign_sdk.h`.
+
+---
+
 ## [2.2.0] — 2026-12-01
 
 ### Minor Feature Release — 55 Production APIs (Product Creator Video Showcase)

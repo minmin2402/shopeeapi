@@ -1,8 +1,8 @@
 🌐 **Ngôn ngữ:** [English](README.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh.md)
 
-# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.2.0)
+# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.2.1)
 
-[![Release](https://img.shields.io/badge/Release-v2.2.0%20%C2%B7%2054%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v2.2.1%20%C2%B7%2054%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
 [![Wrappers](https://img.shields.io/badge/7%20Ng%C3%B4n%20Ng%E1%BB%AF-Python%20%7C%20Node%2FTS%20%7C%20C%23%20%7C%20C%2B%2B%20%7C%20PHP%20%7C%20Go%20%7C%20Java-10B981?style=for-the-badge)](./docs/QUICKSTART_BY_LANGUAGE.md)
 [![Shopee Regions](https://img.shields.io/badge/8%20Th%E1%BB%8B%20Tr%C6%B0%E1%BB%9Dng-VN%20%7C%20ID%20%7C%20TH%20%7C%20MY%20%7C%20PH%20%7C%20SG%20%7C%20TW%20%7C%20BR-EE4D2D?style=for-the-badge)](#8-thị-trường-shopee-hỗ-trợ)
 [![Dual Signer](https://img.shields.io/badge/K%C3%BD%20K%C3%A9p-App%20Mobile%20%2B%20Web%20Chrome%20131-2563EB?style=for-the-badge)](#kiến-trúc-ký-kép-app--web)
@@ -22,7 +22,7 @@ Mọi kết nối tới Shopee (HTTP/WebSocket) đều đi **trực tiếp từ 
 
 ```mermaid
 flowchart LR
-    A["Ứng Dụng Của Bạn<br/>Python · Node/TS · C# · C++<br/>PHP FFI · Go · Java JNA"] -->|UTF-8 JSON C-ABI| B["minsign_sdk.dll (v2.2.0)<br/>55 APIs · 59 Hàm C-ABI<br/>uTLS · Go Worker Pool · Device Vault"]
+    A["Ứng Dụng Của Bạn<br/>Python · Node/TS · C# · C++<br/>PHP FFI · Go · Java JNA"] -->|UTF-8 JSON C-ABI| B["minsign_sdk.dll (v2.2.1)<br/>55 APIs · 59 Hàm C-ABI<br/>uTLS · Go Worker Pool · Device Vault"]
     B -->|X-API-Key<br/>App UniDBG & Web Chrome 131| C["MinSign Cloud Signer<br/>vip-sign.minmintool.site<br/>x-sap-ri · x-sap-sec · af-ac-enc-sz-token"]
     C -->|Chữ Ký Bảo Mật Động| B
     B -->|Gọi Trực Tiếp Qua Proxy Riêng<br/>HTTP / SOCKS5| D["8 Thị Trường Shopee<br/>VN · ID · TH · MY<br/>PH · SG · TW · BR"]
@@ -30,7 +30,7 @@ flowchart LR
 
 ---
 
-## Bạn Có Thể Xây Dựng Những Gì Với v2.2.0?
+## Bạn Có Thể Xây Dựng Những Gì Với v2.2.1?
 
 <table>
   <tr>
@@ -168,7 +168,7 @@ Console.WriteLine(flashSale.GetRawText());
 
 ---
 
-## Bảng Tra Cứu Toàn Bộ 55 API (`minsign_sdk.dll` v2.2.0)
+## Bảng Tra Cứu Toàn Bộ 55 API (`minsign_sdk.dll` v2.2.1)
 
 > Ngoài **54 Action API** dưới đây, DLL còn xuất **4 hàm lõi C-ABI**: `MinSign_Init`, `MinSign_Version`, `MinSign_Invoke`, `MinSign_Free` (**tổng 59 hàm C-ABI**). Xem JSON đầu vào/đầu ra chi tiết tại [**`docs/API_REFERENCE.md`**](./docs/API_REFERENCE.md).
 

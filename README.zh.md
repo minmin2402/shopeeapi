@@ -1,8 +1,8 @@
 🌐 **语言:** [English](README.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh.md)
 
-# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.2.0)
+# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.2.1)
 
-[![Release](https://img.shields.io/badge/Release-v2.2.0%20%C2%B7%2054%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v2.2.1%20%C2%B7%2054%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
 [![Wrappers](https://img.shields.io/badge/7%20%E7%A7%8D%E8%AF%AD%E8%A8%80-Python%20%7C%20Node%2FTS%20%7C%20C%23%20%7C%20C%2B%2B%20%7C%20PHP%20%7C%20Go%20%7C%20Java-10B981?style=for-the-badge)](./docs/QUICKSTART_BY_LANGUAGE.md)
 [![Shopee Regions](https://img.shields.io/badge/8%20%E5%A4%A7%E7%AB%99%E7%82%B9-VN%20%7C%20ID%20%7C%20TH%20%7C%20MY%20%7C%20PH%20%7C%20SG%20%7C%20TW%20%7C%20BR-EE4D2D?style=for-the-badge)](#支持的-8-大-shopee-站点)
 [![Dual Signer](https://img.shields.io/badge/%E5%8F%8C%E6%A8%A1%E5%BC%8F%E7%AD%BE%E5%90%8D-App%20Mobile%20%2B%20Web%20Chrome%20131-2563EB?style=for-the-badge)](#双模式签名架构)
@@ -22,7 +22,7 @@
 
 ```mermaid
 flowchart LR
-    A["您的应用程序<br/>Python · Node/TS · C# · C++<br/>PHP FFI · Go · Java JNA"] -->|UTF-8 JSON C-ABI| B["minsign_sdk.dll (v2.2.0)<br/>55 个 API · 59 个 C-ABI 导出<br/>uTLS · Go 并发池 · 设备保险库"]
+    A["您的应用程序<br/>Python · Node/TS · C# · C++<br/>PHP FFI · Go · Java JNA"] -->|UTF-8 JSON C-ABI| B["minsign_sdk.dll (v2.2.1)<br/>55 个 API · 59 个 C-ABI 导出<br/>uTLS · Go 并发池 · 设备保险库"]
     B -->|X-API-Key<br/>App UniDBG & Web Chrome 131| C["MinSign Cloud Signer<br/>vip-sign.minmintool.site<br/>x-sap-ri · x-sap-sec · af-ac-enc-sz-token"]
     C -->|动态安全签名| B
     B -->|经由自有代理直连<br/>HTTP / SOCKS5| D["8 大 Shopee 站点<br/>VN · ID · TH · MY<br/>PH · SG · TW · BR"]
@@ -30,7 +30,7 @@ flowchart LR
 
 ---
 
-## v2.2.0 核心能力矩阵
+## v2.2.1 核心能力矩阵
 
 <table>
   <tr>
@@ -165,7 +165,7 @@ Console.WriteLine(flashSale.GetRawText());
 
 ---
 
-## 全部 55 个 API 索引总览（`minsign_sdk.dll` v2.2.0）
+## 全部 55 个 API 索引总览（`minsign_sdk.dll` v2.2.1）
 
 > 除下列 **55 个业务 Action API** 外，DLL 还导出 **4 个核心生命周期/分发函数**：`MinSign_Init`、`MinSign_Version`、`MinSign_Invoke`、`MinSign_Free`（**共 59 个 C-ABI 导出符号**）。详细请求与响应字段请参阅 [**`docs/API_REFERENCE.md`**](./docs/API_REFERENCE.md)。
 

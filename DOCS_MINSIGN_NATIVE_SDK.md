@@ -236,7 +236,7 @@ Khi gọi `buff_video_view` hoặc `buff_video_batch`, nhân `minsign_sdk.dll` t
 | `proxy` / `proxies` | `proxy` / `proxies` | `string` / `string[]` | Proxy xoay IPv4 Dân cư hoặc 4G (mua tại TMProxy, WWProxy, Tinsoft, ZingProxy, LunaProxy...) để mỗi lượt xem mang 1 IP thật khác nhau. Test lẻ 1–2 lượt trên máy có thể truyền `""` / `[]`. Hỗ trợ mọi định dạng: `"ip:port:user:pass"`, `"ip:port"`, `"http://user:pass@ip:port"`, `"socks5://user:pass@ip:port"`. |
 | `cookie` / `cookies` | `cookie` / `cookies` | `string` / `string[]` | **Không bắt buộc!** Để trống `""` / `[]` SDK sẽ chạy chế độ **Guest Vãng Lai** (mỗi view tự cấp 1 máy Android 14 + `SPC_F` mới tinh, không cần nuôi nick Shopee). Nếu truyền Cookie nick phụ (`"SPC_U=...; SPC_ST=...;"`), lượt xem tính là người dùng đã đăng nhập và giữ cố định thiết bị theo nick trong `devices_vault.json`. |
 | `watchSeconds` | `watch_seconds` | `int` (`18`) | Số giây xem video báo cáo trong sự kiện `video_play_time` (`seg_duration`). Khuyên để `15` – `25` giây. |
-| `simulateWait` | *(truyền qua `invoke`)* | `bool` (`false`) | *(Chỉ dùng cho `buff_video_view`)* Nếu `true`, luồng nghỉ chờ ~3 giây trước khi bắn sự kiện kết thúc lượt xem. |
+| `simulateWait` | *(truyền qua `invoke`)* | `bool` (`false`) | Với `buff_video_view`: nghỉ ~3s trước sự kiện kết thúc. Với `buff_live_view`: nếu `true`, giữ kết nối WebSocket `/im/v1/comet` đủ `watchSeconds` giây để kéo mắt CCU thực tế (mặc định `false` giữ ~380ms). |
 | `country` | `country` | `string` (`"VN"`) | Mã quốc gia (`"VN"`, `"TW"`, `"PH"`, `"MY"`, `"TH"`, `"ID"`, `"SG"`, `"BR"`). Tự động nhận diện nếu truyền `videoUrl` đầy đủ. |
 
 ### B. Cấu Trúc Kết Quả Trả Về (`data`)

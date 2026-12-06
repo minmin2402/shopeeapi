@@ -1,6 +1,6 @@
-# MinSign Native Universal SDK — Complete 55-API Reference (`v2.2.0`)
+# MinSign Native Universal SDK — Complete 55-API Reference (`v2.2.1`)
 
-**Library:** `bin/win-x64/minsign_sdk.dll` (`v2.2.0` · **55 Action APIs** · **59 C-ABI Exports**)  
+**Library:** `bin/win-x64/minsign_sdk.dll` (`v2.2.1` · **55 Action APIs** · **59 C-ABI Exports**)  
 **Cloud Signer:** `https://vip-sign.minmintool.site` (requires `X-API-Key`)  
 **Supported Regions:** `VN` (`shopee.vn`), `ID` (`shopee.co.id`), `TH` (`shopee.co.th`), `MY` (`shopee.com.my`), `PH` (`shopee.ph`), `SG` (`shopee.sg`), `TW` (`shopee.tw`), `BR` (`shopee.com.br`)
 
