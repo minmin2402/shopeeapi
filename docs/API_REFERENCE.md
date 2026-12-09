@@ -1,6 +1,6 @@
-# MinSign Native Universal SDK — Complete 55-API Reference (`v2.2.1`)
+# MinSign Native Universal SDK — Complete 56-API Reference (`v2.3.0`)
 
-**Library:** `bin/win-x64/minsign_sdk.dll` (`v2.2.1` · **55 Action APIs** · **59 C-ABI Exports**)  
+**Library:** `bin/win-x64/minsign_sdk.dll` (`v2.3.0` · **56 Action APIs** · **60 C-ABI Exports**)  
 **Cloud Signer:** `https://vip-sign.minmintool.site` (requires `X-API-Key`)  
 **Supported Regions:** `VN` (`shopee.vn`), `ID` (`shopee.co.id`), `TH` (`shopee.co.th`), `MY` (`shopee.com.my`), `PH` (`shopee.ph`), `SG` (`shopee.sg`), `TW` (`shopee.tw`), `BR` (`shopee.com.br`)
 
@@ -31,7 +31,7 @@ Every C-ABI export returns a heap-allocated UTF-8 JSON C-string (`char*`). **Cal
 
 | C-ABI Signature | Purpose |
 |---|---|
-| `char* MinSign_Version(void)` | Returns `{"ok":true,"code":0,"data":{"version":"2.2.0",...}}`. |
+| `char* MinSign_Version(void)` | Returns `{"ok":true,"code":0,"data":{"version":"2.3.0",...}}`. |
 | `char* MinSign_Init(const char* configJson)` | Initializes the singleton SDK client. Must be called once before invoking APIs. |
 | `char* MinSign_Invoke(const char* action, const char* reqJson)` | Universal dispatcher accepting any of the 55 snake_case `action` names below. |
 | `void MinSign_Free(char* ptr)` | Frees any `char*` pointer returned by the DLL. Never pass to standard `free()`. |
@@ -999,3 +999,63 @@ Lists **"Video từ Nhà Sáng Tạo"** (creator showcase videos attached to a p
   - `enrichCreators: true` concurrently resolves `@username` (`creator.name`), avatar, and `commentCount` from `https://sv.<domain>/share-video/{encodedPostId}` (`__NEXT_DATA__`), since `GetAffiliateVideoCaseQuery` returns `userInfo: null` on web GraphQL.
   - `getAffiliateVideoCase` returns the top 3 showcase cards (`hasSeeMore: true`). `includeRelated: true` additionally queries `GetNeedReplaceItemRelatedVideoContentQuery` (used by Commission Uplift replace-item flows).
   - Aliases in `MinSign_Invoke`: `get_product_creator_videos`, `get_affiliate_video_case`, `creator_videos`.
+
+---
+
+### 8.12 `check_product_video_live` (`MinSign_CheckProductVideoAndLive`) — *NEW in v2.3.0*
+Concurrently checks whether a Shopee product has **Creator Showcase Videos**, an **Intro Product Video**, and whether its **Shop is currently Livestreaming** (plus whether `itemId` is pinned in the shop's active live bag or an explicit `liveSessionId`/`liveUrl`).
+
+- **Input JSON:**
+```json
+{
+  "productUrl": "https://shopee.vn/product/93822706/49956419421",
+  "shopId": "",
+  "itemId": "",
+  "liveUrl": "",
+  "liveSessionId": "",
+  "includeCreatorVideos": true,
+  "includeRelated": false,
+  "enrichCreators": false,
+  "checkProductVideo": true,
+  "checkShopLive": true,
+  "checkLiveBag": true,
+  "pageLimit": 20,
+  "country": "VN",
+  "proxy": "http://user:pass@ip:port",
+  "cookie": "SPC_U=...; SPC_ST=...; csrftoken=..."
+}
+```
+- **Output JSON (`data`):**
+```json
+{
+  "httpStatus": 200,
+  "country": "VN",
+  "domain": "shopee.vn",
+  "shopId": "93822706",
+  "itemId": "49956419421",
+  "hasVideo": true,
+  "hasCreatorVideos": true,
+  "creatorVideoCount": 3,
+  "creatorVideos": [ ... ],
+  "hasProductVideo": false,
+  "productVideoUrl": "",
+  "isLive": true,
+  "shopIsLive": true,
+  "itemInLiveBag": true,
+  "liveBagChecked": true,
+  "liveBagTotalCount": 12,
+  "liveCheckScope": "shop_ongoing_live_and_bag",
+  "liveSessionId": "45238319",
+  "liveRoomId": "1424499757912064",
+  "liveCoverUrl": "https://down-vn.img.susercontent.com/file/...",
+  "liveShareUrl": "https://live.shopee.vn/share?session=45238319",
+  "creatorHttpStatus": 200,
+  "detailHttpStatus": 200,
+  "shopLiveHttpStatus": 200,
+  "liveBagHttpStatus": 200,
+  "totalLatencyMs": 845
+}
+```
+- **Notes:**
+  - `shopIsLive` reflects whether the product's shop is actively broadcasting via `POST mall.<domain>/api/v4/shop/get_ongoing_live_stream` (with fallback to `get_shop_base_v2` `ongoing_live_info`). When a `liveSessionId` exists and `checkLiveBag: true`, `GetLiveBagItems` verifies whether `itemId` is in the live bag (`itemInLiveBag`).
+  - Aliases in `MinSign_Invoke`: `check_product_video_live`, `product_video_live`, `check_video_live`.

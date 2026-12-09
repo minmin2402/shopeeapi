@@ -66,6 +66,7 @@ class MinSignClient {
     this._fnGetAffiliateClickReport = MinSignClient._bindOptional(lib, "void* MinSign_GetAffiliateClickReport(const char* reqJson)");
     this._fnGetAffiliateBilling = MinSignClient._bindOptional(lib, "void* MinSign_GetAffiliateBilling(const char* reqJson)");
     this._fnGetProductCreatorVideos = MinSignClient._bindOptional(lib, "void* MinSign_GetProductCreatorVideos(const char* reqJson)");
+    this._fnCheckProductVideoAndLive = MinSignClient._bindOptional(lib, "void* MinSign_CheckProductVideoAndLive(const char* reqJson)");
 
     const initPtr = this._fnInit(
       JSON.stringify({
@@ -231,6 +232,7 @@ class MinSignClient {
   getAffiliateClickReport(req) { return this._callExportAsync(this._fnGetAffiliateClickReport, "get_affiliate_click_report", req); }
   getAffiliateBilling(req) { return this._callExportAsync(this._fnGetAffiliateBilling, "get_affiliate_billing", req); }
   getProductCreatorVideos(req) { return this._callExportAsync(this._fnGetProductCreatorVideos, "get_product_creator_videos", req); }
+  checkProductVideoAndLive(req) { return this._callExportAsync(this._fnCheckProductVideoAndLive, "check_product_video_live", req); }
 
   // Group 7: Universal Signed HTTP Gateway (App + Web)
   executeSignedRequest(req) { return this.invoke("execute_signed_request", req); }

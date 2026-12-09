@@ -93,6 +93,8 @@ public final class MinSignSdk implements AutoCloseable {
 
         Pointer MinSign_GetProductCreatorVideos(byte[] reqJsonUtf8);
 
+        Pointer MinSign_CheckProductVideoAndLive(byte[] reqJsonUtf8);
+
         Pointer MinSign_Invoke(byte[] actionUtf8, byte[] reqJsonUtf8);
 
         void MinSign_Free(Pointer ptr);
@@ -626,6 +628,12 @@ public final class MinSignSdk implements AutoCloseable {
     public String getProductCreatorVideos(String jsonPayload) {
         ensureOpen();
         return consumePointer(this.nativeLib.MinSign_GetProductCreatorVideos(toUtf8CString(normalizeJson(jsonPayload))));
+    }
+
+    /** Unified check for creator videos, product intro video, and shop ongoing live + live bag presence. */
+    public String checkProductVideoAndLive(String jsonPayload) {
+        ensureOpen();
+        return consumePointer(this.nativeLib.MinSign_CheckProductVideoAndLive(toUtf8CString(normalizeJson(jsonPayload))));
     }
 
     @Override

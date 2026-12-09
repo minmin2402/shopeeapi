@@ -133,6 +133,9 @@ namespace MinSign
         [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
         private static extern IntPtr MinSign_GetProductCreatorVideos(IntPtr reqJsonUtf8);
 
+        [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+        private static extern IntPtr MinSign_CheckProductVideoAndLive(IntPtr reqJsonUtf8);
+
         private bool _disposed;
 
         /// <summary>
@@ -396,6 +399,9 @@ namespace MinSign
 
         /// <summary>Lists creator videos ("Video tu Nha Sang Tao") for a product URL/shortlink or shopId + itemId.</summary>
         public JsonElement GetProductCreatorVideos(object request) => CallJsonExport(MinSign_GetProductCreatorVideos, request);
+
+        /// <summary>Unified check for product creator videos, intro video, and shop ongoing live + live bag presence.</summary>
+        public JsonElement CheckProductVideoAndLive(object request) => CallJsonExport(MinSign_CheckProductVideoAndLive, request);
 
         // =====================================================================
         // Group 7: Universal Signed HTTP Gateway (App + Web)

@@ -97,6 +97,7 @@ type Client struct {
 	procGetAffiliateClickReport  *syscall.LazyProc
 	procGetAffiliateBilling      *syscall.LazyProc
 	procGetProductCreatorVideos  *syscall.LazyProc
+	procCheckProductVideoAndLive *syscall.LazyProc
 	procInvoke                   *syscall.LazyProc
 	procFree                     *syscall.LazyProc
 	initInfo                     map[string]any
@@ -164,6 +165,7 @@ func NewClient(cfg Config) (*Client, error) {
 		procGetAffiliateClickReport:  dll.NewProc("MinSign_GetAffiliateClickReport"),
 		procGetAffiliateBilling:      dll.NewProc("MinSign_GetAffiliateBilling"),
 		procGetProductCreatorVideos:  dll.NewProc("MinSign_GetProductCreatorVideos"),
+		procCheckProductVideoAndLive: dll.NewProc("MinSign_CheckProductVideoAndLive"),
 		procInvoke:                   dll.NewProc("MinSign_Invoke"),
 		procFree:                   dll.NewProc("MinSign_Free"),
 	}
@@ -598,6 +600,11 @@ func (c *Client) GetAffiliateBilling(req any) (map[string]any, error) {
 // GetProductCreatorVideos lists creator videos ("Video tu Nha Sang Tao") for a product URL/shortlink or shopId + itemId.
 func (c *Client) GetProductCreatorVideos(req any) (map[string]any, error) {
 	return c.callDirectOrInvoke(c.procGetProductCreatorVideos, "get_product_creator_videos", req)
+}
+
+// CheckProductVideoAndLive checks creator videos, product intro video, and shop ongoing live + live bag presence.
+func (c *Client) CheckProductVideoAndLive(req any) (map[string]any, error) {
+	return c.callDirectOrInvoke(c.procCheckProductVideoAndLive, "check_product_video_live", req)
 }
 
 // ============================================================================

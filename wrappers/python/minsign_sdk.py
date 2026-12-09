@@ -49,6 +49,7 @@ class MinSignClient:
         "MinSign_GetAffiliateClickReport",
         "MinSign_GetAffiliateBilling",
         "MinSign_GetProductCreatorVideos",
+        "MinSign_CheckProductVideoAndLive",
     )
 
     def __init__(
@@ -1618,6 +1619,52 @@ class MinSignClient:
         return self._call_export(
             "MinSign_GetProductCreatorVideos",
             "get_product_creator_videos",
+            payload,
+        )["data"]
+
+    def check_product_video_live(
+        self,
+        product_url: str = "",
+        shop_id: str = "",
+        item_id: str = "",
+        cookie: CookieInput = "",
+        live_url: str = "",
+        live_session_id: str = "",
+        include_creator_videos: bool = True,
+        include_related: bool = False,
+        enrich_creators: bool = False,
+        check_product_video: bool = True,
+        check_shop_live: bool = True,
+        check_live_bag: bool = True,
+        page_limit: int = 20,
+        country: str = "",
+        proxy: str = "",
+        account_id: str = "",
+        device_id: str = "",
+    ) -> Dict[str, Any]:
+        """Unified check for product creator videos, intro video, and shop ongoing live + live bag presence."""
+        payload: Dict[str, Any] = {
+            "productUrl": product_url,
+            "shopId": shop_id,
+            "itemId": item_id,
+            "cookie": cookie,
+            "liveUrl": live_url,
+            "liveSessionId": live_session_id,
+            "includeCreatorVideos": include_creator_videos,
+            "includeRelated": include_related,
+            "enrichCreators": enrich_creators,
+            "checkProductVideo": check_product_video,
+            "checkShopLive": check_shop_live,
+            "checkLiveBag": check_live_bag,
+            "pageLimit": page_limit,
+            "country": country,
+            "proxy": proxy,
+            "accountId": account_id,
+            "deviceId": device_id,
+        }
+        return self._call_export(
+            "MinSign_CheckProductVideoAndLive",
+            "check_product_video_live",
             payload,
         )["data"]
 

@@ -53,6 +53,7 @@ final class MinSignClient
         char* MinSign_GetAffiliateClickReport(const char* reqJson);
         char* MinSign_GetAffiliateBilling(const char* reqJson);
         char* MinSign_GetProductCreatorVideos(const char* reqJson);
+        char* MinSign_CheckProductVideoAndLive(const char* reqJson);
         char* MinSign_Invoke(const char* action, const char* reqJson);
         void  MinSign_Free(char* ptr);
     C;
@@ -879,6 +880,17 @@ final class MinSignClient
     public function getProductCreatorVideos(array $request): array
     {
         return $this->callDirectJson('MinSign_GetProductCreatorVideos', $request);
+    }
+
+    /**
+     * Unified check for product creator videos, intro video, and shop ongoing live + live bag presence.
+     *
+     * @param array<string, mixed> $request
+     * @return array<string, mixed>
+     */
+    public function checkProductVideoAndLive(array $request): array
+    {
+        return $this->callDirectJson('MinSign_CheckProductVideoAndLive', $request);
     }
 
     // =========================================================================

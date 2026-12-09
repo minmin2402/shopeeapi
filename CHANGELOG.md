@@ -6,6 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2.3.0] — 2026-12-09
+
+### Minor Feature & Reliability Release — 56 Production APIs (`check_product_video_live` + Live WS 401 Fix)
+
+#### Added — Unified Product Video & Livestream Checker (`check_product_video_live`)
+- **`check_product_video_live` (`MinSign_CheckProductVideoAndLive`)**: Concurrently checks in a single call whether a Shopee product (`productUrl` / shortlink / `shopId` + `itemId`) has:
+  1. **Creator Showcase Videos** (`GetProductCreatorVideos` → `affiliate.<domain>/api/v3/gql?q=getAffiliateVideoCase`).
+  2. **Product Intro Video** (`GetProductDetail` → `videoUrl` / `hasProductVideo` from `video_info_list`).
+  3. **Shop Ongoing Livestream & Live Bag Presence** (`POST mall.<domain>/api/v4/shop/get_ongoing_live_stream` + `get_shop_base_v2` `ongoing_live_info` fallback, plus `GetLiveBagItems` when an active `liveSessionId` or explicit `liveUrl`/`liveSessionId` is available to populate `itemInLiveBag` and `liveCheckScope: "shop_ongoing_live_and_bag"`).
+- Added [`examples/check_product_video_live.py`](./examples/check_product_video_live.py) and updated all 7 language wrappers (`Python`, `Node.js/TS`, `C#`, `C++17`, `PHP 8 FFI`, `Go`, `Java JNA`), 5-language READMEs, `docs/API_REFERENCE.md`, and `DOCS_MINSIGN_NATIVE_SDK.md`.
+
+#### Fixed — Shopee Live Viewer (`BuffLiveView` / `BuffLiveBatch`) WebSocket 401 & Ended Stream Guard
+- **WebSocket `ws upgrade HTTP 401` Guest Fallback (`live_viewer.go`)**: When a cookie contains `SPC_U` whose `SPC_ST` is expired or web-scoped, `joinv2` may still return `HTTP 200` with a guest `usersig` (`uid=0`), causing `wss://live-ws.<domain>/im/v1/comet` to reject the handshake with `HTTP 401`. `BuffLiveView` now automatically retries the WebSocket upgrade as Guest (`uid=0`) and falls back to a fresh guest `joinv2` if needed (`wsAuthFallback`), holding the full watch duration cleanly.
+- **Ended Session Guard (`is_terminate=true`)**: `BuffLiveView` now exits immediately with `success: false` when `joinv2` reports `is_terminate: true`, and sets `success: false` if `simulateWait: true` with `connectWs: true` fails to establish the WebSocket session.
+- Rebuilt `bin/win-x64/minsign_sdk.dll` (`v2.3.0`, 56 Action APIs / 60 C-ABI exports), `bin/win-x64/minsign_sdk.h`, `include/minsign_sdk.h`, and `minsign-buff-engine`.
+
+---
+
 ## [2.2.1] — 2026-12-06
 
 ### Hotfix — Shopee Live `joinv2` HTTP 500 & WebSocket Comet Aegis Auth
