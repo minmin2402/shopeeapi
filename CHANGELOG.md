@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2.4.0] — 2026-12-10
+
+### Feature Release — 60 Production APIs: "API Tiết Kiệm" Cloud Shopee Live Viewer Pool (`7 Signs / Eye / Hour`) & Interactive Web SDK Docs
+
+#### Added — Group 9: "API Tiết Kiệm" (`EcoLiveBuff` — Cloud Shopee Live Viewer Pool)
+- **`start_eco_live_buff` (`MinSign_StartEcoLiveBuff`)**: Starts a server-managed Shopee Live WebSocket holding job (`POST /api/v1/live-buff/start`) through customer-supplied Cookies & Proxies (`per_account`, `group_n`, or `shared_pool`) at a flat rate of **7 signs / 1 eye / 60 minutes** (`ceil(7 * durationMinutes / 60)`). Because Shopee Live requires uninterrupted WebSocket sessions and strict binary protocol commands (`joinv2`, Aegis HMAC, `SWITCH_SESSION_REQ`, 5s Wire Protobuf `HB_REQ`, and `SZTracker reportPB`), **API Tiết Kiệm** is now the recommended way to run Shopee Live viewers. Supports optional `waitUntilDone: true` polling.
+- **`get_eco_live_buff_status` (`MinSign_GetEcoLiveBuffStatus`)**: Queries realtime WebSocket telemetry (`activeWs`, `realUidWs`, `maxWsCcu`, `viewerCount`, `logs`) for a specific `jobId`, lists caller jobs, or fetches live pricing/capacity (`configOnly: true`) at **0 signs**.
+- **`stop_eco_live_buff` (`MinSign_StopEcoLiveBuff`)**: Stops an active Cloud Live Buff job immediately (`0` signs).
+- **`score_live_cookies` (`MinSign_ScoreLiveCookies`)**: Scores Shopee Mobile/Web cookies (`0–100` pts, detects missing `SPC_ST` that causes `uid=0` downgrade, auto-patches `SPC_U=-` from `userid`) and previews `1:1` / `N:1` proxy assignments (`0` signs).
+- Upgraded SDK documentation to an interactive 3-column **Web Docs Portal** at `https://vip-sign.minmintool.site/docs/minsign-native-sdk` and updated all 7 language wrappers (`Python`, `Node.js/TS`, `C#`, `C++17`, `Go`, `PHP 8 FFI`, `Java JNA`) + `minsign_sdk.dll` (`v2.4.0`).
+
+---
+
 ## [2.3.0] — 2026-12-09
 
 ### Minor Feature & Reliability Release — 56 Production APIs (`check_product_video_live` + Live WS 401 Fix)

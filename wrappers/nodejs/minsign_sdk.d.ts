@@ -605,8 +605,53 @@ export type MinSignAction =
   | "get_affiliate_billing"
   | "get_product_creator_videos"
   | "check_product_video_live"
+  | "start_eco_live_buff"
+  | "get_eco_live_buff_status"
+  | "stop_eco_live_buff"
+  | "score_live_cookies"
   | "execute_signed_request"
   | (string & {});
+
+export interface StartEcoLiveBuffRequest {
+  liveUrl?: string;
+  sessionId?: string | number;
+  viewerCount?: number;
+  durationMinutes?: number;
+  country?: ShopeeCountry;
+  cookie?: string;
+  cookies?: string[];
+  cookiesText?: string;
+  proxy?: string;
+  proxies?: string[];
+  proxiesText?: string;
+  proxyMode?: "per_account" | "group_n" | "shared_pool" | string;
+  accountsPerProxy?: number;
+  allowGuestFill?: boolean;
+  sendLike?: boolean;
+  pullInitialStream?: boolean;
+  waitUntilDone?: boolean;
+  pollIntervalMs?: number;
+}
+
+export interface GetEcoLiveBuffStatusRequest {
+  jobId?: string;
+  configOnly?: boolean;
+}
+
+export interface StopEcoLiveBuffRequest {
+  jobId: string;
+}
+
+export interface ScoreLiveCookiesRequest {
+  cookie?: string;
+  cookies?: string[];
+  cookiesText?: string;
+  proxy?: string;
+  proxies?: string[];
+  proxiesText?: string;
+  proxyMode?: string;
+  accountsPerProxy?: number;
+}
 
 export declare class MinSignClient {
   readonly initInfo: JsonObject;
@@ -685,6 +730,12 @@ export declare class MinSignClient {
   getAffiliateBilling(req: JsonObject): Promise<JsonObject>;
   getProductCreatorVideos(req: JsonObject): Promise<JsonObject>;
   checkProductVideoAndLive(req: JsonObject): Promise<JsonObject>;
+
+  // Group 9: API Tiet Kiem — Cloud Shopee Live Viewer Pool (v2.4.0, 7 signs/eye/hour)
+  startEcoLiveBuff(req: StartEcoLiveBuffRequest): Promise<JsonObject>;
+  getEcoLiveBuffStatus(req?: GetEcoLiveBuffStatusRequest): Promise<JsonObject>;
+  stopEcoLiveBuff(req: StopEcoLiveBuffRequest): Promise<JsonObject>;
+  scoreLiveCookies(req: ScoreLiveCookiesRequest): Promise<JsonObject>;
 
   // Group 7: Universal Signed HTTP Gateway (App + Web)
   executeSignedRequest(req: ExecuteSignedRequestInput): Promise<JsonObject>;

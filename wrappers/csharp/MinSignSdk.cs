@@ -136,6 +136,19 @@ namespace MinSign
         [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
         private static extern IntPtr MinSign_CheckProductVideoAndLive(IntPtr reqJsonUtf8);
 
+        // v2.4.0 C-ABI exports (API Tiet Kiem — Cloud Shopee Live Viewer Pool, 7 signs/eye/hour)
+        [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+        private static extern IntPtr MinSign_StartEcoLiveBuff(IntPtr reqJsonUtf8);
+
+        [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+        private static extern IntPtr MinSign_GetEcoLiveBuffStatus(IntPtr reqJsonUtf8);
+
+        [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+        private static extern IntPtr MinSign_StopEcoLiveBuff(IntPtr reqJsonUtf8);
+
+        [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+        private static extern IntPtr MinSign_ScoreLiveCookies(IntPtr reqJsonUtf8);
+
         private bool _disposed;
 
         /// <summary>
@@ -402,6 +415,22 @@ namespace MinSign
 
         /// <summary>Unified check for product creator videos, intro video, and shop ongoing live + live bag presence.</summary>
         public JsonElement CheckProductVideoAndLive(object request) => CallJsonExport(MinSign_CheckProductVideoAndLive, request);
+
+        // =====================================================================
+        // Group 9: API Tiet Kiem — Cloud Shopee Live Viewer Pool (v2.4.0, 7 signs/eye/hour)
+        // =====================================================================
+
+        /// <summary>Starts an Eco Cloud Shopee Live Viewer Pool job (fixed 7 signs / 1 eye / 60 minutes).</summary>
+        public JsonElement StartEcoLiveBuff(object request) => CallJsonExport(MinSign_StartEcoLiveBuff, request);
+
+        /// <summary>Queries realtime status of an Eco Cloud Live Buff job (or lists all jobs / pricing config).</summary>
+        public JsonElement GetEcoLiveBuffStatus(object request = null) => CallJsonExport(MinSign_GetEcoLiveBuffStatus, request);
+
+        /// <summary>Immediately stops a running Eco Cloud Live Buff job on the server.</summary>
+        public JsonElement StopEcoLiveBuff(object request) => CallJsonExport(MinSign_StopEcoLiveBuff, request);
+
+        /// <summary>Scores Shopee Mobile/Web cookies (0-100 pts) and previews Proxy grouping (0 signs).</summary>
+        public JsonElement ScoreLiveCookies(object request) => CallJsonExport(MinSign_ScoreLiveCookies, request);
 
         // =====================================================================
         // Group 7: Universal Signed HTTP Gateway (App + Web)

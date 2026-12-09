@@ -95,6 +95,14 @@ public final class MinSignSdk implements AutoCloseable {
 
         Pointer MinSign_CheckProductVideoAndLive(byte[] reqJsonUtf8);
 
+        Pointer MinSign_StartEcoLiveBuff(byte[] reqJsonUtf8);
+
+        Pointer MinSign_GetEcoLiveBuffStatus(byte[] reqJsonUtf8);
+
+        Pointer MinSign_StopEcoLiveBuff(byte[] reqJsonUtf8);
+
+        Pointer MinSign_ScoreLiveCookies(byte[] reqJsonUtf8);
+
         Pointer MinSign_Invoke(byte[] actionUtf8, byte[] reqJsonUtf8);
 
         void MinSign_Free(Pointer ptr);
@@ -634,6 +642,34 @@ public final class MinSignSdk implements AutoCloseable {
     public String checkProductVideoAndLive(String jsonPayload) {
         ensureOpen();
         return consumePointer(this.nativeLib.MinSign_CheckProductVideoAndLive(toUtf8CString(normalizeJson(jsonPayload))));
+    }
+
+    // =========================================================================
+    // GROUP 9: API TIET KIEM — CLOUD SHOPEE LIVE VIEWER POOL (v2.4.0 - 4 Methods)
+    // =========================================================================
+
+    /** [v2.4.0] Start an Eco Cloud Shopee Live Viewer Pool job (fixed 7 signs / 1 eye / 60 minutes). */
+    public String startEcoLiveBuff(String jsonPayload) {
+        ensureOpen();
+        return consumePointer(this.nativeLib.MinSign_StartEcoLiveBuff(toUtf8CString(normalizeJson(jsonPayload))));
+    }
+
+    /** [v2.4.0] Query realtime status of an Eco Cloud Live Buff job (or list all jobs / pricing config). */
+    public String getEcoLiveBuffStatus(String jsonPayload) {
+        ensureOpen();
+        return consumePointer(this.nativeLib.MinSign_GetEcoLiveBuffStatus(toUtf8CString(normalizeJson(jsonPayload))));
+    }
+
+    /** [v2.4.0] Immediately stop a running Eco Cloud Live Buff job on the server. */
+    public String stopEcoLiveBuff(String jsonPayload) {
+        ensureOpen();
+        return consumePointer(this.nativeLib.MinSign_StopEcoLiveBuff(toUtf8CString(normalizeJson(jsonPayload))));
+    }
+
+    /** [v2.4.0] Score Shopee Mobile/Web cookies (0-100 pts) and preview Proxy grouping (0 signs). */
+    public String scoreLiveCookies(String jsonPayload) {
+        ensureOpen();
+        return consumePointer(this.nativeLib.MinSign_ScoreLiveCookies(toUtf8CString(normalizeJson(jsonPayload))));
     }
 
     @Override

@@ -1,9 +1,14 @@
-# Tài Liệu Tích Hợp Bộ Thư Viện Gốc Đa Ngôn Ngữ — MinSign Native Universal SDK (`minsign_sdk.dll` v1.5.0)
+# Tài Liệu Tích Hợp Bộ Thư Viện Gốc Đa Ngôn Ngữ — MinSign Native Universal SDK (`minsign_sdk.dll` v2.4.0)
 
-**Phiên bản:** `1.5.0` (Windows x64 Native Shared Library — C-ABI Standard · **31 Hàm Dựng Sẵn**)  
+**Phiên bản:** `2.4.0` (Windows x64 Native Shared Library — C-ABI Standard · **60 Hàm Dựng Sẵn**)  
+**Tài Liệu Web Tương Tác Chính Thức:** [**`https://vip-sign.minmintool.site/docs/minsign-native-sdk`**](https://vip-sign.minmintool.site/docs/minsign-native-sdk)  
 **Máy chủ Ký Bảo Mật Mặc Định:** `https://vip-sign.minmintool.site` (Yêu cầu mã `X-API-Key`)  
 **Hỗ trợ 8 Thị trường Shopee:** `VN`, `TW`, `PH`, `MY`, `TH`, `ID`, `SG`, `BR`  
 **Ngôn ngữ tương thích 100%:** `C# (.NET Framework / .NET 6-9)`, `Python`, `Node.js / Electron`, `C / C++`, `Delphi`, `AutoIt`, `PHP FFI`, `Rust`, `Java JNA`, `Go`...
+
+> **KHUYẾN NGHỊ KỸ THUẬT VỀ BUFF MẮT SHOPEE LIVE (`API TIẾT KIỆM` — 7 LƯỢT KÝ / 1 MẮT / 1 TIẾNG):**  
+> Cơ chế đếm mắt xem thực của Shopee Live yêu cầu phải **giữ kết nối WebSocket liên tục không ngắt quãng** và gửi **các gói lệnh nhị phân rất khắt khe về phía Shopee** (`joinv2` → `Aegis HMAC` → `SWITCH_SESSION_REQ` → `Wire Protobuf HB_REQ 5s` → `SZTracker reportPB`). Nếu tự giữ kết nối cục bộ từ máy khách, mạng chập chờn hoặc khi Shopee thay đổi tham số lệnh sẽ rất khó tự chỉnh sửa kịp và tốn hàng trăm lượt ký lẻ.  
+> Hãy sử dụng nhóm hàm **API Tiết Kiệm** mới trong `v2.4.0`: `start_eco_live_buff`, `get_eco_live_buff_status`, `stop_eco_live_buff` và `score_live_cookies` — bạn chỉ cần truyền Cookie & Proxy, máy chủ Cloud sẽ duy trì kết nối liên tục trọn gói **7 lượt ký / 1 mắt / 60 phút** (~11,7 VNĐ/mắt/giờ ở gói Basic).
 
 ---
 

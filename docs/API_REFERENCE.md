@@ -1059,3 +1059,40 @@ Concurrently checks whether a Shopee product has **Creator Showcase Videos**, an
 - **Notes:**
   - `shopIsLive` reflects whether the product's shop is actively broadcasting via `POST mall.<domain>/api/v4/shop/get_ongoing_live_stream` (with fallback to `get_shop_base_v2` `ongoing_live_info`). When a `liveSessionId` exists and `checkLiveBag: true`, `GetLiveBagItems` verifies whether `itemId` is in the live bag (`itemInLiveBag`).
   - Aliases in `MinSign_Invoke`: `check_product_video_live`, `product_video_live`, `check_video_live`.
+
+---
+
+## Group 9: "API Tiết Kiệm" — Eco Cloud Shopee Live Viewer Pool (`v2.4.0` · Recommended)
+
+> **Why use Group 9 (`start_eco_live_buff`) over local `buff_live_view`?**  
+> Holding concurrent Shopee Live viewers (`CCU`) requires a **continuous, uninterrupted WebSocket connection** and strict real-time binary commands toward Shopee (`joinv2` → `Aegis HMAC` → `SWITCH_SESSION_REQ` → 5-second Wire Protobuf `HB_REQ` → `SZTracker reportPB`). Maintaining and updating these packets locally when Shopee adjusts anti-bot checks is fragile and consumes many individual sign calls. **API Tiết Kiệm** delegates the continuous connection & Shopee protocol commands to MinSign Cloud using your own Cookies & Proxies at a flat **7 signs / 1 eye / 60 minutes** (`ceil(7 * durationMinutes / 60)`).
+
+### 57. `start_eco_live_buff` (`MinSign_StartEcoLiveBuff`)
+- **Cost:** `ceil(7 * durationMinutes / 60)` sign units per viewer (`30m = 4`, `60m = 7`, `90m = 11`, `120m = 14`, `180m = 21`, `240m = 28`). Auto-refunded 100% if the live session is already terminated before joining.
+- **Input JSON:**
+```json
+{
+  "liveUrl": "https://live.shopee.vn/share?from=live&session=45240206",
+  "country": "VN",
+  "viewerCount": 50,
+  "durationMinutes": 60,
+  "cookies": ["SPC_ST=...; SPC_U=...; SPC_F=...;"],
+  "proxies": ["http://user:pass_session-{session}@gw.proxy.com:823"],
+  "proxyMode": "group_n",
+  "accountsPerProxy": 3,
+  "allowGuestFill": true,
+  "sendLike": false,
+  "waitUntilDone": false
+}
+```
+
+### 58. `get_eco_live_buff_status` (`MinSign_GetEcoLiveBuffStatus`)
+- **Cost:** `0` sign units.
+- **Input JSON:** `{"jobId": "lb_..."}` (single job telemetry), `{}` (list caller jobs), or `{"configOnly": true}` (rate & capacity).
+
+### 59. `stop_eco_live_buff` (`MinSign_StopEcoLiveBuff`)
+- **Cost:** `0` sign units.
+- **Input JSON:** `{"jobId": "lb_..."}`.
+
+### 60. `score_live_cookies` (`MinSign_ScoreLiveCookies`)
+- **Cost:** `0` sign units. Scores cookies (`0–100`), flags missing Mobile `SPC_ST`, auto-patches `SPC_U=-` from `userid`, and previews proxy assignments.

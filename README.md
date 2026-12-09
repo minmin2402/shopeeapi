@@ -1,18 +1,22 @@
 🌐 **Languages:** [English](README.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh.md)
 
-# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.3.0)
+# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.4.0)
 
-[![Release](https://img.shields.io/badge/Release-v2.3.0%20%C2%B7%2056%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v2.4.0%20%C2%B7%2060%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
+[![Interactive Web Docs](https://img.shields.io/badge/Interactive%20Web%20Docs-vip--sign.minmintool.site%2Fdocs%2Fminsign--native--sdk-EA580C?style=for-the-badge)](https://vip-sign.minmintool.site/docs/minsign-native-sdk)
 [![Wrappers](https://img.shields.io/badge/7%20Languages-Python%20%7C%20Node%2FTS%20%7C%20C%23%20%7C%20C%2B%2B%20%7C%20PHP%20%7C%20Go%20%7C%20Java-10B981?style=for-the-badge)](./docs/QUICKSTART_BY_LANGUAGE.md)
 [![Shopee Regions](https://img.shields.io/badge/8%20Shopee%20Regions-VN%20%7C%20ID%20%7C%20TH%20%7C%20MY%20%7C%20PH%20%7C%20SG%20%7C%20TW%20%7C%20BR-EE4D2D?style=for-the-badge)](#supported-shopee-regions)
 [![Dual Signer](https://img.shields.io/badge/Dual%20Signer-App%20Mobile%20%2B%20Web%20Chrome%20131-2563EB?style=for-the-badge)](#dual-signing-architecture)
 [![Get X-API-Key](https://img.shields.io/badge/Get%20X--API--Key-vip--sign.minmintool.site-F59E0B?style=for-the-badge)](https://vip-sign.minmintool.site)
 
-**One native Windows x64 C-ABI library (`minsign_sdk.dll`) — 56 production Shopee, MCN & Shopee Affiliate APIs, 7 first-class language wrappers, 8 Shopee regions, and Dual App + Web Security Signing.**
+**One native Windows x64 C-ABI library (`minsign_sdk.dll`) — 60 production Shopee, Eco Cloud Live Buff (`7 signs / 1 eye / 1 hour`), MCN & Shopee Affiliate APIs, 7 first-class language wrappers, 8 Shopee regions, and Dual App + Web Security Signing.**
 
 Skip browser automation, emulators, and fragile reverse-engineering scripts. Ship high-throughput Shopee scrapers, Affiliate bots, Live Commerce pipelines, Visual Search tools, and Video automation directly from **Python, Node.js/TypeScript, C#, C++, PHP 8+ FFI, Go, or Java JNA** using a single zero-runtime DLL with native `uTLS` fingerprinting, sticky Android device vaulting, and multi-threaded Go worker pools.
 
-> 📚 **Documentation Hub:** [Full 56-API JSON Reference](./docs/API_REFERENCE.md) · [Quickstart by Language (7 Stacks)](./docs/QUICKSTART_BY_LANGUAGE.md) · [End-to-End Playbooks](./docs/USE_CASES_AND_PLAYBOOKS.md) · [Changelog](./CHANGELOG.md) · [Vietnamese Deep-Dive Manual](./DOCS_MINSIGN_NATIVE_SDK.md)
+> 📚 **Interactive Web Documentation Hub:** [**Open Interactive Web SDK Docs (`vip-sign.minmintool.site/docs/minsign-native-sdk`)**](https://vip-sign.minmintool.site/docs/minsign-native-sdk) · [Full 60-API JSON Reference](./docs/API_REFERENCE.md) · [Quickstart by Language (7 Stacks)](./docs/QUICKSTART_BY_LANGUAGE.md) · [Reference Live Client Tool (`shopee-live-client`)](https://github.com/minmin2402/shopee-live-client) · [Changelog](./CHANGELOG.md) · [Vietnamese Deep-Dive Manual](./DOCS_MINSIGN_NATIVE_SDK.md)
+
+> 💡 **Technical Advisory for Shopee Live View Holding (`API Tiết Kiệm` / `start_eco_live_buff` — `7 signs / 1 eye / 1 hour`):**  
+> Unlike stateless product scraping or Video view requests, **Shopee Live concurrent viewer holding requires maintaining a continuous, uninterrupted WebSocket connection** alongside strict binary protocol commands toward Shopee (`joinv2` → `Aegis HMAC` → `SWITCH_SESSION_REQ` → 5-second Wire Protobuf `HB_REQ` → `SZTracker reportPB`). Maintaining and adapting those live packets locally when Shopee changes protocol parameters is difficult and consumes hundreds of individual sign calls. **We strongly recommend using `start_eco_live_buff` ("API Tiết Kiệm")**, where our Cloud Server continuously maintains the WebSocket pool through your Cookie & Proxy for a flat **7 signs per viewer per hour**.
 
 ---
 
@@ -61,11 +65,11 @@ flowchart LR
       </ul>
     </td>
     <td width="50%" valign="top">
-      <h3>4. Shopee Live Viewer &amp; Bag Scraper</h3>
+      <h3>4. Shopee Live &amp; Eco Cloud Viewer Pool (7 Signs/Eye/Hr)</h3>
       <ul>
+        <li><strong>Eco Cloud Live Buff (<code>start_eco_live_buff</code> — Recommended)</strong> — Cloud server holds continuous WebSocket + 5s Protobuf <code>HB_REQ</code> via your Cookie &amp; Proxy for a flat <strong>7 signs / 1 eye / 60 minutes</strong> (+ <code>get_eco_live_buff_status</code>, <code>stop_eco_live_buff</code>, <code>score_live_cookies</code> at 0 signs).</li>
         <li><strong>Live Bag Product Scraper (<code>get_live_bag_items</code>)</strong> — Extract pinned Live shopping bag items, live-only discounts, stock, and affiliate metadata.</li>
         <li><strong>Live Session Inspector (<code>get_live_session_detail</code>)</strong> — Resolve Live URLs to <code>sessionId</code>, <code>roomId</code>, viewer counts, and CDN FLV/HLS stream URLs.</li>
-        <li><strong>WebSocket + Protobuf Viewer Pool (<code>buff_live_batch</code>)</strong> — Full RFC 6455 WS over proxy + uTLS, <code>HB_REQ</code> heartbeats, and <code>SZTracker</code> reporting.</li>
       </ul>
     </td>
   </tr>

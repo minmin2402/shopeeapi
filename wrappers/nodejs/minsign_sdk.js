@@ -68,6 +68,12 @@ class MinSignClient {
     this._fnGetProductCreatorVideos = MinSignClient._bindOptional(lib, "void* MinSign_GetProductCreatorVideos(const char* reqJson)");
     this._fnCheckProductVideoAndLive = MinSignClient._bindOptional(lib, "void* MinSign_CheckProductVideoAndLive(const char* reqJson)");
 
+    // v2.4.0 C-ABI bindings (API Tiet Kiem — Cloud Shopee Live Viewer Pool, 7 signs/eye/hour)
+    this._fnStartEcoLiveBuff = MinSignClient._bindOptional(lib, "void* MinSign_StartEcoLiveBuff(const char* reqJson)");
+    this._fnGetEcoLiveBuffStatus = MinSignClient._bindOptional(lib, "void* MinSign_GetEcoLiveBuffStatus(const char* reqJson)");
+    this._fnStopEcoLiveBuff = MinSignClient._bindOptional(lib, "void* MinSign_StopEcoLiveBuff(const char* reqJson)");
+    this._fnScoreLiveCookies = MinSignClient._bindOptional(lib, "void* MinSign_ScoreLiveCookies(const char* reqJson)");
+
     const initPtr = this._fnInit(
       JSON.stringify({
         apiKey: String(apiKey).trim(),
@@ -233,6 +239,12 @@ class MinSignClient {
   getAffiliateBilling(req) { return this._callExportAsync(this._fnGetAffiliateBilling, "get_affiliate_billing", req); }
   getProductCreatorVideos(req) { return this._callExportAsync(this._fnGetProductCreatorVideos, "get_product_creator_videos", req); }
   checkProductVideoAndLive(req) { return this._callExportAsync(this._fnCheckProductVideoAndLive, "check_product_video_live", req); }
+
+  // Group 9: API Tiet Kiem — Cloud Shopee Live Viewer Pool (v2.4.0, 7 signs/eye/hour)
+  startEcoLiveBuff(req) { return this._callExportAsync(this._fnStartEcoLiveBuff, "start_eco_live_buff", req); }
+  getEcoLiveBuffStatus(req = {}) { return this._callExportAsync(this._fnGetEcoLiveBuffStatus, "get_eco_live_buff_status", req); }
+  stopEcoLiveBuff(req) { return this._callExportAsync(this._fnStopEcoLiveBuff, "stop_eco_live_buff", req); }
+  scoreLiveCookies(req) { return this._callExportAsync(this._fnScoreLiveCookies, "score_live_cookies", req); }
 
   // Group 7: Universal Signed HTTP Gateway (App + Web)
   executeSignedRequest(req) { return this.invoke("execute_signed_request", req); }

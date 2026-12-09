@@ -68,6 +68,12 @@ public:
         fnGetProductCreatorVideos_       = loadSymbol<Fn1>("MinSign_GetProductCreatorVideos");
         fnCheckProductVideoAndLive_      = loadSymbol<Fn1>("MinSign_CheckProductVideoAndLive");
 
+        // v2.4.0 C-ABI symbols (API Tiet Kiem — Cloud Shopee Live Viewer Pool, 7 signs/eye/hour)
+        fnStartEcoLiveBuff_              = loadSymbol<Fn1>("MinSign_StartEcoLiveBuff");
+        fnGetEcoLiveBuffStatus_          = loadSymbol<Fn1>("MinSign_GetEcoLiveBuffStatus");
+        fnStopEcoLiveBuff_               = loadSymbol<Fn1>("MinSign_StopEcoLiveBuff");
+        fnScoreLiveCookies_              = loadSymbol<Fn1>("MinSign_ScoreLiveCookies");
+
         if (!fnInit_ || !fnInvoke_ || !fnFree_) {
             closeLibrary();
             throw std::runtime_error("Missing required C-ABI symbols in minsign_sdk.dll");
@@ -166,6 +172,12 @@ public:
     std::string getProductCreatorVideos(const std::string& reqJson) const { return callExport(fnGetProductCreatorVideos_, "get_product_creator_videos", reqJson); }
     std::string checkProductVideoAndLive(const std::string& reqJson) const { return callExport(fnCheckProductVideoAndLive_, "check_product_video_live", reqJson); }
 
+    // Group 9: API Tiet Kiem — Cloud Shopee Live Viewer Pool (v2.4.0, 7 signs/eye/hour)
+    std::string startEcoLiveBuff(const std::string& reqJson) const { return callExport(fnStartEcoLiveBuff_, "start_eco_live_buff", reqJson); }
+    std::string getEcoLiveBuffStatus(const std::string& reqJson = "{}") const { return callExport(fnGetEcoLiveBuffStatus_, "get_eco_live_buff_status", reqJson); }
+    std::string stopEcoLiveBuff(const std::string& reqJson) const { return callExport(fnStopEcoLiveBuff_, "stop_eco_live_buff", reqJson); }
+    std::string scoreLiveCookies(const std::string& reqJson) const { return callExport(fnScoreLiveCookies_, "score_live_cookies", reqJson); }
+
     // Group 7: Universal Signed HTTP Gateway (App + Web via clientType)
     std::string executeSignedRequest(const std::string& reqJson) const { return invoke("execute_signed_request", reqJson); }
 
@@ -228,6 +240,10 @@ private:
     Fn1 fnGetAffiliateBilling_           = nullptr;
     Fn1 fnGetProductCreatorVideos_       = nullptr;
     Fn1 fnCheckProductVideoAndLive_      = nullptr;
+    Fn1 fnStartEcoLiveBuff_              = nullptr;
+    Fn1 fnGetEcoLiveBuffStatus_          = nullptr;
+    Fn1 fnStopEcoLiveBuff_               = nullptr;
+    Fn1 fnScoreLiveCookies_              = nullptr;
 
     std::string initResponse_;
 

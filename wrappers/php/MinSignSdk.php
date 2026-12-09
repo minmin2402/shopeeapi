@@ -54,6 +54,10 @@ final class MinSignClient
         char* MinSign_GetAffiliateBilling(const char* reqJson);
         char* MinSign_GetProductCreatorVideos(const char* reqJson);
         char* MinSign_CheckProductVideoAndLive(const char* reqJson);
+        char* MinSign_StartEcoLiveBuff(const char* reqJson);
+        char* MinSign_GetEcoLiveBuffStatus(const char* reqJson);
+        char* MinSign_StopEcoLiveBuff(const char* reqJson);
+        char* MinSign_ScoreLiveCookies(const char* reqJson);
         char* MinSign_Invoke(const char* action, const char* reqJson);
         void  MinSign_Free(char* ptr);
     C;
@@ -891,6 +895,54 @@ final class MinSignClient
     public function checkProductVideoAndLive(array $request): array
     {
         return $this->callDirectJson('MinSign_CheckProductVideoAndLive', $request);
+    }
+
+    // =========================================================================
+    // GROUP 9: API TIET KIEM — CLOUD SHOPEE LIVE VIEWER POOL (v2.4.0 - 4 Methods)
+    // =========================================================================
+
+    /**
+     * [v2.4.0] Start an Eco Cloud Shopee Live Viewer Pool job (fixed 7 signs / 1 eye / 60 minutes).
+     *
+     * @param array<string, mixed> $request
+     * @return array<string, mixed>
+     */
+    public function startEcoLiveBuff(array $request): array
+    {
+        return $this->callDirectJson('MinSign_StartEcoLiveBuff', $request);
+    }
+
+    /**
+     * [v2.4.0] Query realtime status of an Eco Cloud Live Buff job (or list all jobs / pricing config).
+     *
+     * @param array<string, mixed> $request
+     * @return array<string, mixed>
+     */
+    public function getEcoLiveBuffStatus(array $request = []): array
+    {
+        return $this->callDirectJson('MinSign_GetEcoLiveBuffStatus', $request);
+    }
+
+    /**
+     * [v2.4.0] Immediately stop a running Eco Cloud Live Buff job on the server.
+     *
+     * @param array<string, mixed> $request
+     * @return array<string, mixed>
+     */
+    public function stopEcoLiveBuff(array $request): array
+    {
+        return $this->callDirectJson('MinSign_StopEcoLiveBuff', $request);
+    }
+
+    /**
+     * [v2.4.0] Score Shopee Mobile/Web cookies (0-100 pts) and preview Proxy grouping (0 signs).
+     *
+     * @param array<string, mixed> $request
+     * @return array<string, mixed>
+     */
+    public function scoreLiveCookies(array $request): array
+    {
+        return $this->callDirectJson('MinSign_ScoreLiveCookies', $request);
     }
 
     // =========================================================================

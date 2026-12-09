@@ -146,6 +146,10 @@ extern char* MinSign_GetAffiliateClickReport(cchar_t* reqJson);
 extern char* MinSign_GetAffiliateBilling(cchar_t* reqJson);
 extern char* MinSign_GetProductCreatorVideos(cchar_t* reqJson);
 extern char* MinSign_CheckProductVideoAndLive(cchar_t* reqJson);
+extern char* MinSign_StartEcoLiveBuff(cchar_t* reqJson);
+extern char* MinSign_GetEcoLiveBuffStatus(cchar_t* reqJson);
+extern char* MinSign_StopEcoLiveBuff(cchar_t* reqJson);
+extern char* MinSign_ScoreLiveCookies(cchar_t* reqJson);
 extern char* MinSign_ExecuteSignedRequest(cchar_t* reqJson);
 extern char* MinSign_Invoke(cchar_t* action, cchar_t* reqJson);
 

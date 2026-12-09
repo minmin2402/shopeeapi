@@ -98,6 +98,10 @@ type Client struct {
 	procGetAffiliateBilling      *syscall.LazyProc
 	procGetProductCreatorVideos  *syscall.LazyProc
 	procCheckProductVideoAndLive *syscall.LazyProc
+	procStartEcoLiveBuff         *syscall.LazyProc
+	procGetEcoLiveBuffStatus     *syscall.LazyProc
+	procStopEcoLiveBuff          *syscall.LazyProc
+	procScoreLiveCookies         *syscall.LazyProc
 	procInvoke                   *syscall.LazyProc
 	procFree                     *syscall.LazyProc
 	initInfo                     map[string]any
@@ -166,6 +170,10 @@ func NewClient(cfg Config) (*Client, error) {
 		procGetAffiliateBilling:      dll.NewProc("MinSign_GetAffiliateBilling"),
 		procGetProductCreatorVideos:  dll.NewProc("MinSign_GetProductCreatorVideos"),
 		procCheckProductVideoAndLive: dll.NewProc("MinSign_CheckProductVideoAndLive"),
+		procStartEcoLiveBuff:         dll.NewProc("MinSign_StartEcoLiveBuff"),
+		procGetEcoLiveBuffStatus:     dll.NewProc("MinSign_GetEcoLiveBuffStatus"),
+		procStopEcoLiveBuff:          dll.NewProc("MinSign_StopEcoLiveBuff"),
+		procScoreLiveCookies:         dll.NewProc("MinSign_ScoreLiveCookies"),
 		procInvoke:                   dll.NewProc("MinSign_Invoke"),
 		procFree:                   dll.NewProc("MinSign_Free"),
 	}
@@ -605,6 +613,30 @@ func (c *Client) GetProductCreatorVideos(req any) (map[string]any, error) {
 // CheckProductVideoAndLive checks creator videos, product intro video, and shop ongoing live + live bag presence.
 func (c *Client) CheckProductVideoAndLive(req any) (map[string]any, error) {
 	return c.callDirectOrInvoke(c.procCheckProductVideoAndLive, "check_product_video_live", req)
+}
+
+// ============================================================================
+// GROUP 9: API TIET KIEM — CLOUD SHOPEE LIVE VIEWER POOL (v2.4.0 - 4 Methods)
+// ============================================================================
+
+// StartEcoLiveBuff [v2.4.0] starts an Eco Cloud Shopee Live Viewer Pool job (fixed 7 signs / 1 eye / 60 minutes).
+func (c *Client) StartEcoLiveBuff(req any) (map[string]any, error) {
+	return c.callDirectOrInvoke(c.procStartEcoLiveBuff, "start_eco_live_buff", req)
+}
+
+// GetEcoLiveBuffStatus [v2.4.0] queries realtime status of an Eco Cloud Live Buff job (or lists all jobs / pricing config).
+func (c *Client) GetEcoLiveBuffStatus(req any) (map[string]any, error) {
+	return c.callDirectOrInvoke(c.procGetEcoLiveBuffStatus, "get_eco_live_buff_status", req)
+}
+
+// StopEcoLiveBuff [v2.4.0] immediately stops a running Eco Cloud Live Buff job on the server.
+func (c *Client) StopEcoLiveBuff(req any) (map[string]any, error) {
+	return c.callDirectOrInvoke(c.procStopEcoLiveBuff, "stop_eco_live_buff", req)
+}
+
+// ScoreLiveCookies [v2.4.0] scores Shopee Mobile/Web cookies (0-100 pts) and previews Proxy grouping (0 signs).
+func (c *Client) ScoreLiveCookies(req any) (map[string]any, error) {
+	return c.callDirectOrInvoke(c.procScoreLiveCookies, "score_live_cookies", req)
 }
 
 // ============================================================================

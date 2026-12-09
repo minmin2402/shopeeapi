@@ -1,18 +1,22 @@
 🌐 **Ngôn ngữ:** [English](README.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh.md)
 
-# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.3.0)
+# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.4.0)
 
-[![Release](https://img.shields.io/badge/Release-v2.3.0%20%C2%B7%2056%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v2.4.0%20%C2%B7%2060%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
+[![Web Docs](https://img.shields.io/badge/Web%20Docs%20T%C6%B0%C6%A1ng%20T%C3%A1c-vip--sign.minmintool.site%2Fdocs%2Fminsign--native--sdk-EA580C?style=for-the-badge)](https://vip-sign.minmintool.site/docs/minsign-native-sdk)
 [![Wrappers](https://img.shields.io/badge/7%20Ng%C3%B4n%20Ng%E1%BB%AF-Python%20%7C%20Node%2FTS%20%7C%20C%23%20%7C%20C%2B%2B%20%7C%20PHP%20%7C%20Go%20%7C%20Java-10B981?style=for-the-badge)](./docs/QUICKSTART_BY_LANGUAGE.md)
 [![Shopee Regions](https://img.shields.io/badge/8%20Th%E1%BB%8B%20Tr%C6%B0%E1%BB%9Dng-VN%20%7C%20ID%20%7C%20TH%20%7C%20MY%20%7C%20PH%20%7C%20SG%20%7C%20TW%20%7C%20BR-EE4D2D?style=for-the-badge)](#8-thị-trường-shopee-hỗ-trợ)
 [![Dual Signer](https://img.shields.io/badge/K%C3%BD%20K%C3%A9p-App%20Mobile%20%2B%20Web%20Chrome%20131-2563EB?style=for-the-badge)](#kiến-trúc-ký-kép-app--web)
 [![Get X-API-Key](https://img.shields.io/badge/L%E1%BA%A5y%20X--API--Key-vip--sign.minmintool.site-F59E0B?style=for-the-badge)](https://vip-sign.minmintool.site)
 
-**Một file thư viện gốc Windows x64 C-ABI duy nhất (`minsign_sdk.dll`) — tích hợp trọn bộ 56 API Shopee, MCN & Shopee Affiliate chuẩn sản xuất, 7 Wrapper chính thức, 8 quốc gia Shopee và Hệ thống Ký Bảo Mật Kép (App Mobile UniDBG + Web Chrome 131).**
+**Một file thư viện gốc Windows x64 C-ABI duy nhất (`minsign_sdk.dll`) — tích hợp trọn bộ 60 API Shopee, API Tiết Kiệm Buff Mắt Live (`7 lượt ký / 1 mắt / 1 tiếng`), MCN & Shopee Affiliate chuẩn sản xuất, 7 Wrapper chính thức, 8 quốc gia Shopee và Hệ thống Ký Bảo Mật Kép (App Mobile UniDBG + Web Chrome 131).**
 
 Không cần mở trình duyệt, không cần giả lập Android hay tự bảo trì thuật toán chống bot. Xây dựng ngay các hệ thống quét dữ liệu Shopee tốc độ cao, Bot săn Affiliate hoa hồng cao, quản lý MCN & duyệt lời mời tự động, công cụ Shopee Live & Shopee Video, hay tìm nguồn hàng bằng hình ảnh từ **Python, Node.js/TypeScript, C#, C++, PHP 8+ FFI, Go hoặc Java JNA** với tầng mạng `uTLS` gốc, kho thiết bị cố định `devices_vault.json` và Goroutine Worker Pool đa luồng ngay bên trong DLL.
 
-> 📚 **Trung Tâm Tài Liệu:** [Đặc Tả JSON 56 API (EN)](./docs/API_REFERENCE.md) · [Quickstart 7 Ngôn Ngữ (EN)](./docs/QUICKSTART_BY_LANGUAGE.md) · [Kịch Bản Tự Động Hóa Thực Chiến (EN)](./docs/USE_CASES_AND_PLAYBOOKS.md) · [Lịch Sử Phiên Bản](./CHANGELOG.md) · [Cẩm Nang Kỹ Thuật Chi Tiết (Tiếng Việt)](./DOCS_MINSIGN_NATIVE_SDK.md)
+> 📚 **Trung Tâm Tài Liệu Web Tương Tác:** [**Mở Web Docs SDK v2.4.0 (`vip-sign.minmintool.site/docs/minsign-native-sdk`)**](https://vip-sign.minmintool.site/docs/minsign-native-sdk) · [Đặc Tả JSON 60 API (EN)](./docs/API_REFERENCE.md) · [Quickstart 7 Ngôn Ngữ (EN)](./docs/QUICKSTART_BY_LANGUAGE.md) · [Tool Desktop Buff Live Mẫu (`shopee-live-client`)](https://github.com/minmin2402/shopee-live-client) · [Lịch Sử Phiên Bản](./CHANGELOG.md) · [Cẩm Nang Kỹ Thuật Chi Tiết (Tiếng Việt)](./DOCS_MINSIGN_NATIVE_SDK.md)
+
+> 💡 **Khuyến nghị kỹ thuật khi tích hợp Buff Mắt Shopee Live (`API Tiết Kiệm` — `7 lượt ký / 1 mắt / 1 tiếng`):**  
+> Khác với cào sản phẩm hay đẩy view Video chỉ gửi vài request HTTP ngắn hạn, phần **Buff & Giữ Mắt Shopee Live** đòi hỏi phải **giữ kết nối WebSocket liên tục không đứt quãng** và gửi **chuỗi gói lệnh nhị phân chuẩn xác về phía Shopee** theo chu kỳ nghiêm ngặt (`joinv2` → `Aegis HMAC` → `SWITCH_SESSION_REQ` → `Wire Protobuf HB_REQ 5s` → `SZTracker reportPB`). Việc khách hàng tự duy trì kết nối từ máy trạm hoặc tự sửa khi Shopee thay đổi tham số lệnh là rất khó khăn và tốn nhiều lượt ký rời. **Hãy ưu tiên gọi hàm `start_eco_live_buff` (API Tiết Kiệm)** trong SDK v2.4.0 để máy chủ Cloud của chúng tôi duy trì kết nối liên tục qua Cookie & Proxy của bạn với giá cố định chỉ **7 lượt ký / 1 mắt / 1 giờ**.
 
 ---
 
@@ -61,11 +65,11 @@ flowchart LR
       </ul>
     </td>
     <td width="50%" valign="top">
-      <h3>4. Shopee Live Commerce &amp; Quét Giỏ Live</h3>
+      <h3>4. Shopee Live &amp; API Tiết Kiệm (7 Lượt/Mắt/Giờ)</h3>
       <ul>
+        <li><strong>API Tiết Kiệm Giữ Mắt Live (<code>start_eco_live_buff</code> — Khuyên Dùng)</strong> — Máy chủ Cloud giữ WebSocket liên tục + lệnh Protobuf <code>HB_REQ 5s</code> qua Cookie &amp; Proxy của bạn, trọn gói <strong>7 lượt ký / 1 mắt / 1 tiếng</strong> (kèm <code>get_eco_live_buff_status</code>, <code>stop_eco_live_buff</code>, <code>score_live_cookies</code> 0 lượt ký).</li>
         <li><strong>Quét Sản Phẩm Giỏ Hàng Live (<code>get_live_bag_items</code>)</strong> — Trích xuất toàn bộ sản phẩm đang ghim trong giỏ cam, giá ưu đãi Live, tồn kho &amp; Affiliate.</li>
         <li><strong>Phân Tích Phòng Live (<code>get_live_session_detail</code>)</strong> — Lấy <code>sessionId</code>, <code>roomId</code>, mắt xem trực tiếp và link luồng FLV/HLS.</li>
-        <li><strong>Kéo Mắt Xem Live Chuẩn WebSocket (<code>buff_live_batch</code>)</strong> — Kết nối RFC 6455 WS qua Proxy + Protobuf <code>HB_REQ</code> + <code>SZTracker</code>.</li>
       </ul>
     </td>
   </tr>
