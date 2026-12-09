@@ -100,6 +100,16 @@ flowchart LR
 
 ---
 
+## Ứng Dụng Desktop Mẫu Chính Thức (Mã Nguồn Mở + File `.EXE` Chạy Ngay)
+
+Bạn muốn kiểm thử nhanh phòng Shopee Live, chấm điểm Cookie trước khi đưa vào hệ thống hoặc tham khảo kiến trúc tích hợp thực tế của `minsign_sdk.dll`? Hãy tải ngay công cụ Desktop GUI mẫu chính thức (vẫn sử dụng mã `X-API-Key` của bạn trên `vip-sign.minmintool.site`):
+
+| Công Cụ Client Mẫu | Tính Năng Chính | Mã Nguồn GitHub | Tải Bản Portable `.EXE` (Win x64) |
+|---|---|---|---|
+| **MinShopee Live Studio Client** (`Python + PyWebView + minsign_sdk.dll v2.3.0`) | Quản lý Cookie & chấm điểm trường (`0–100đ`, tự vá `SPC_U=-`, báo thiếu `SPC_ST`), gán Proxy `1:1` hoặc `N Acc : 1 Proxy`, đếm chỉ số phòng Live thời gian thực (`wsCcu`, `viewerCount`, `memberCnt`, `likeCnt`, biểu đồ Sparkline) & chạy phiên giữ mắt WebSocket đa luồng. | **[minmin2402/shopee-live-client](https://github.com/minmin2402/shopee-live-client)** | **[Tải ZIP (.EXE Windows x64)](https://vip-sign.minmintool.site/docs/MinShopee_Live_Client_v1.0_win_x64.zip)** |
+
+---
+
 ## Bắt Đầu Nhanh (7 Ngôn Ngữ)
 
 > Xem hướng dẫn cài đặt chi tiết cho từng hệ sinh thái, lưu ý `x64` và quản lý bộ nhớ `MinSign_Free` tại [**`docs/QUICKSTART_BY_LANGUAGE.md`**](./docs/QUICKSTART_BY_LANGUAGE.md).

@@ -109,6 +109,11 @@ Tất cả các hàm đều có thể gọi trực tiếp qua hàm C-ABI riêng 
 | | `MinSign_BuffLiveBatch(json)` | `buff_live_batch` | **[MỚI v1.4]** Goroutine Worker Pool đa luồng xoay vòng `proxies[]` & `cookies[]` đẩy đồng thời nhiều lượt xem / giữ mắt CCU Live. |
 | **6. Cổng Ký Mở Rộng** | `MinSign_ExecuteSignedRequest(json)` | `execute_signed_request` | **Hàm vạn năng**: Cho phép coder truyền bất kỳ URL API Shopee GET/POST nào — SDK tự gắn máy cố định của Acc, tự xin chữ ký Server và tự bắn qua Proxy bằng `uTLS` Android! |
 
+> **Tool Desktop Mẫu Mã Nguồn Mở Cho Shopee Live (`MinShopee Live Studio Client`):**
+> - Mã nguồn Python + UI đầy đủ trên GitHub: **[https://github.com/minmin2402/shopee-live-client](https://github.com/minmin2402/shopee-live-client)**
+> - Tải bản đóng gói sẵn `.EXE` (Windows x64 — chỉ cần điền `X-API-Key` là chạy ngay): **[https://vip-sign.minmintool.site/docs/MinShopee_Live_Client_v1.0_win_x64.zip](https://vip-sign.minmintool.site/docs/MinShopee_Live_Client_v1.0_win_x64.zip)**
+> - Hỗ trợ sẵn: Quản lý & chấm điểm trường Cookie (`0–100đ`, kiểm tra đủ `SPC_ST` + `SPC_U` để giữ UID thật không rớt `uid=0`), gán Proxy `1 Acc : 1 Proxy` hoặc `N Dòng Acc : 1 Proxy`, đếm chỉ số phòng Live thời gian thực và chạy giữ mắt WebSocket đa luồng.
+
 ---
 
 ## 4.1. Đặc Tả Chi Tiết 2 API Affiliate Chuyên Biệt Mới Nhất (`v1.1.0`)

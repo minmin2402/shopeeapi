@@ -100,6 +100,16 @@ flowchart LR
 
 ---
 
+## Official Reference Desktop GUI Client (Open-Source + Portable `.EXE`)
+
+Want to test Shopee Live rooms immediately, audit Cookie fields (`0–100` score) before running, or inspect a complete production GUI built on `minsign_sdk.dll`? Use our official desktop reference client (authenticated with your `X-API-Key` from `vip-sign.minmintool.site`):
+
+| Reference Client Tool | Key Capabilities | GitHub Source Repo | Portable Windows x64 `.EXE` |
+|---|---|---|---|
+| **MinShopee Live Studio Client** (`Python + PyWebView + minsign_sdk.dll v2.3.0`) | Cookie manager & `0–100` field readiness scorer (auto-patches `SPC_U=-`, flags missing `SPC_ST` to prevent Guest `uid=0` fallback), flexible `1:1` or `N Accounts : 1 Proxy` assignment, real-time Live room telemetry (`wsCcu`, `viewerCount`, `memberCnt`, `likeCnt` + live sparkline), and multi-threaded WebSocket viewer runner. | **[minmin2402/shopee-live-client](https://github.com/minmin2402/shopee-live-client)** | **[Download Portable ZIP (.EXE)](https://vip-sign.minmintool.site/docs/MinShopee_Live_Client_v1.0_win_x64.zip)** |
+
+---
+
 ## Quickstart Across All 7 Languages
 
 > Need full setup notes, `x64` architecture checks, and `MinSign_Free` memory safety patterns? See [**`docs/QUICKSTART_BY_LANGUAGE.md`**](./docs/QUICKSTART_BY_LANGUAGE.md).
