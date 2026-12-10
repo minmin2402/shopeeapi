@@ -57,17 +57,15 @@ def main() -> None:
         )
         print(f"    -> Cookie đủ trường giữ UID thật: {scored.get('readyForLiveUidCount')}/{scored.get('totalCookies')}")
 
-    print(f"\n[*] Bước 2 (KHUYÊN DÙNG): Khởi chạy 'API Tiết Kiệm' giữ mắt liên tục 60 phút (7 lượt ký / 1 mắt / 1 giờ)...")
+    print(f"\n[*] Bước 2 (KHUYÊN DÙNG): Khởi chạy 'API Tiết Kiệm' giữ mắt liên tục 60 phút (1 Cookie = 1 mắt • 7 lượt ký / 1 mắt / 1 giờ)...")
     eco = sdk.start_eco_live_buff(
         live_url=LIVE_URL,
         country="VN",
-        viewer_count=25,
         duration_minutes=60,
         cookies=COOKIE_LIST,
         proxies=PROXY_LIST,
         proxy_mode="group_n",
         accounts_per_proxy=3,
-        allow_guest_fill=True,
     )
     job = eco.get("job") or {}
     job_id = job.get("jobId")

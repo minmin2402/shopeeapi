@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2.4.1] — 2026-12-10
+
+### Patch Release — Strict 1 Cookie = 1 Viewer Enforcement (Removed Guest Padding in Live Buff)
+- **`start_eco_live_buff` (`MinSign_StartEcoLiveBuff`)**: Removed `allowGuestFill` Guest padding (`uid=0` guests are never counted toward Shopee Live `member_cnt` / viewer count). `viewerCount` now defaults to the exact number of provided Cookies (`0` = all provided cookies) and strictly rejects `0` cookies or `viewerCount > cookies.length` so sign units are never wasted on non-counting Guest slots.
+- Updated `wrappers/python/minsign_sdk.py` (`viewer_count: int = 0`, `allowGuestFill: False`), `examples/buff_view_shopee_live.py`, `docs/API_REFERENCE.md`, and rebuilt `bin/win-x64/minsign_sdk.dll` (`v2.4.1`).
+
+---
+
 ## [2.4.0] — 2026-12-10
 
 ### Feature Release — 60 Production APIs: "API Tiết Kiệm" Cloud Shopee Live Viewer Pool (`7 Signs / Eye / Hour`) & Interactive Web SDK Docs

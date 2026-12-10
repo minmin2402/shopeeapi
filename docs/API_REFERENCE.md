@@ -1069,18 +1069,18 @@ Concurrently checks whether a Shopee product has **Creator Showcase Videos**, an
 
 ### 57. `start_eco_live_buff` (`MinSign_StartEcoLiveBuff`)
 - **Cost:** `ceil(7 * durationMinutes / 60)` sign units per viewer (`30m = 4`, `60m = 7`, `90m = 11`, `120m = 14`, `180m = 21`, `240m = 28`). Auto-refunded 100% if the live session is already terminated before joining.
+- **Strict 1 Cookie = 1 Viewer rule:** Every concurrent viewer requires 1 distinct valid Cookie (no Guest padding). Omit `viewerCount` (or pass `0`) to run all provided cookies, or set `viewerCount <= cookies.length`.
 - **Input JSON:**
 ```json
 {
   "liveUrl": "https://live.shopee.vn/share?from=live&session=45240206",
   "country": "VN",
-  "viewerCount": 50,
+  "viewerCount": 0,
   "durationMinutes": 60,
   "cookies": ["SPC_ST=...; SPC_U=...; SPC_F=...;"],
   "proxies": ["http://user:pass_session-{session}@gw.proxy.com:823"],
   "proxyMode": "group_n",
   "accountsPerProxy": 3,
-  "allowGuestFill": true,
   "sendLike": false,
   "waitUntilDone": false
 }
