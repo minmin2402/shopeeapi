@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2.4.2] — 2026-12-10
+
+### Reliability Release — Full Web-Cookie (`Web+ST`) → Android Mobile Conversion & Comet WebSocket Keepalive Fix
+- **Unified Web-to-Android Cookie & Header Emulation (`PrepareAndroidMobileCookie` + `ResolveAndroidLiveUserAgent`)**: Both Mobile App cookies and Web Browser cookies containing valid `SPC_ST` (`Web+ST`) are now sanitized identically across `pre_join`, `join_from_source`, `joinv2`, `play_url_list`, `wss://live-ws.*/im/v1/comet`, `SZTracker reportPB`, and `UBT c-api-bit` — stripping all Web browser tracking/WAF tokens (`AC_CERT_D`, `SPC_SEC_SI`, `shopee_webUnique_ccd`, `_sapid`, `ds`, `ssr-tz`, `SPC_CDS*`, `SC_DFP`, `SPC_EC`, `_hj*`, `_ga*`, `_fbp`, `_gcl*`) and injecting `shopee_app_version=38338`, `SPC_RNBV=7023009`, `shopee_rn_bundle_version=7023009`, and `UA=Shopee%20Android%20Beeshop...`.
+- **Comet WebSocket Long-Hold Fix**: Cleared handshake `SetDeadline` after `101 Switching Protocols` and applied per-frame write deadlines across `Pong (0x0A)`, `CONF_RSP (2003)`, `PUSH_RSP (2001)`, and `HB_REQ (1000)` to prevent silent write timeouts during multi-hour Live holds.
+
+---
+
 ## [2.4.1] — 2026-12-10
 
 ### Patch Release — Strict 1 Cookie = 1 Viewer Enforcement (Removed Guest Padding in Live Buff)
