@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2.4.3] — 2026-12-11
+
+### Patch Release — `get_shop_videos` View/Stats Extraction & Timeline Pagination Fix
+- **`get_shop_videos` (`MinSign_GetShopVideos`) & `get_video_detail` (`MinSign_GetVideoDetail`)**:
+  - Always populate `views`, `likes`, `comments`, and `shares` (defaulting to `0` instead of omitting keys) and extract counts across `meta.count_info`, `meta`, root `count_info`, `data`, and top-level post fields (`views`, `view_count`, `play_count`, etc.).
+  - Fixed `/api/v2/timeline/me` pagination query parameter from `page_token` to `page_context`.
+  - Added detection for Shopee Video auth/login blocks (`code: 97900001`, `400002`, `error: 90309999`) so missing-cookie hints surface cleanly instead of silently returning empty results.
+  - Added `json.Number` and numeric `string` parsing support in `intFromMap`.
+
+---
+
 ## [2.4.2] — 2026-12-10
 
 ### Reliability Release — Full Web-Cookie (`Web+ST`) → Android Mobile Conversion & Comet WebSocket Keepalive Fix
