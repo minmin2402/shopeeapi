@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2.4.5] — 2026-12-13
+
+### Sync Release — Shopee App `3.87.12` (`38712`) Alignment
+- **Signer & Header Alignment (`3.83.38` → `3.87.12` / `38712`)**:
+  - Updated `DefaultAppVersion`, `User-Agent` (`appver=38712`), `EnsureMobileCookieUA`, `client-info` (`client_version=38712`), `shopee_app_version=38712`, `video_engine`, `live_viewer`, `cloud_live_pool`, `image_search`, `product_shop`, `vault`, and `sztracker_pb` (`3.87.12` / `RNVer 7027004`) to stay synced with the upgraded `3.87.12` signing server.
+  - Rebuilt `bin/win-x64/minsign_sdk.dll` (`10,689,536` bytes).
+
+---
+
 ## [2.4.4] — 2026-12-12
 
 ### Patch Release — `get_video_detail` View Count Recovery via Author Timeline Fallback
