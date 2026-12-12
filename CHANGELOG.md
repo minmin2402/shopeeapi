@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2.4.4] — 2026-12-12
+
+### Patch Release — `get_video_detail` View Count Recovery via Author Timeline Fallback
+- **`get_video_detail` (`MinSign_GetVideoDetail`)**:
+  - When `/api/v2/timeline/single` returns `418` and falls back to `share-video` HTML (`__NEXT_DATA__`), Shopee's HTML only includes `likeCount` & `commentCount` without `views`/`playCount`. Added `resolveVideoDetailViaAuthorTimeline` fallback using `authorName` (`videoUserName`) → `GetShopOverview` → `/api/v2/timeline/me` to recover real `views`, `likes`, `comments`, `shares`, clean watermark-free `mp4Url`, and `attachedProducts` (`resolvedVia: "author_timeline_fallback"`).
+  - Also populated `comments` and `shares` in `fetchShareVideoHTMLFallback` when available.
+
+---
+
 ## [2.4.3] — 2026-12-11
 
 ### Patch Release — `get_shop_videos` View/Stats Extraction & Timeline Pagination Fix
