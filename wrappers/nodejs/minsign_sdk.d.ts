@@ -336,6 +336,186 @@ export interface PrecheckVideoUploadRequest {
   accountId?: string;
 }
 
+export interface PrecheckVideoUploadResponse {
+  canUpload: boolean;
+  httpStatus: number;
+  code: number;
+  message: string;
+  extraContext: string;
+  mediaSdkReport: string;
+  refreshedCookie: string;
+  device?: JsonObject;
+  raw?: JsonObject;
+  [key: string]: any;
+}
+
+export interface UploadShopeeVideoResponse {
+  ok?: boolean;
+  postId?: string;
+  videoId?: string;
+  shareUrl?: string;
+  httpStatus?: number;
+  elapsedMs?: number;
+  device?: JsonObject;
+  raw?: JsonObject;
+  [key: string]: any;
+}
+
+export interface GetProductDetailResponse {
+  country: string;
+  domain: string;
+  shopId: string;
+  itemId: string;
+  resolvedUrl: string;
+  httpStatus: number;
+  device?: JsonObject;
+  accountKey?: string;
+  signCostMs?: number;
+  data?: JsonObject;
+  rawItemResponse?: JsonObject;
+  [key: string]: any;
+}
+
+export interface GetShopOverviewResponse {
+  country: string;
+  domain: string;
+  shop: JsonObject;
+  device?: JsonObject;
+  [key: string]: any;
+}
+
+export interface GetShopProductsResponse {
+  country: string;
+  domain: string;
+  shopId: string;
+  total?: number;
+  hasMore?: boolean;
+  sourceStage?: string;
+  items: JsonObject[];
+  authBlocked?: boolean;
+  hint?: string;
+  [key: string]: any;
+}
+
+export interface GetProductCreatorVideosRequest {
+  productUrl?: string;
+  url?: string;
+  link?: string;
+  shopId?: string | number;
+  itemId?: string | number;
+  includeRelated?: boolean;
+  enrichCreators?: boolean;
+  pageLimit?: number;
+  pageOffset?: number;
+  maxPages?: number;
+  bffMeta?: JsonObject;
+  country?: ShopeeCountry;
+  proxy?: string;
+  cookie: CookieInput;
+  accountId?: string;
+  deviceId?: string;
+}
+
+export interface GetProductCreatorVideosResponse {
+  httpStatus: number;
+  country: string;
+  domain: string;
+  shopId: string;
+  itemId: string;
+  count: number;
+  videos: JsonObject[];
+  relatedCount?: number;
+  relatedVideos?: JsonObject[];
+  sessionExpired?: boolean;
+  captchaRequired?: boolean;
+  graphqlError?: string;
+  [key: string]: any;
+}
+
+export interface CheckProductVideoAndLiveRequest {
+  productUrl?: string;
+  url?: string;
+  link?: string;
+  shopId?: string | number;
+  itemId?: string | number;
+  liveUrl?: string;
+  liveSessionId?: string | number;
+  includeCreatorVideos?: boolean;
+  includeRelated?: boolean;
+  enrichCreators?: boolean;
+  checkProductVideo?: boolean;
+  checkShopLive?: boolean;
+  checkLiveBag?: boolean;
+  pageLimit?: number;
+  maxPages?: number;
+  country?: ShopeeCountry;
+  proxy?: string;
+  cookie: CookieInput;
+  accountId?: string;
+  deviceId?: string;
+}
+
+export interface CheckProductVideoAndLiveResponse {
+  httpStatus: number;
+  country: string;
+  domain: string;
+  shopId: string;
+  itemId: string;
+  productName: string;
+  productImageUrl: string;
+  hasVideo: boolean;
+  hasCreatorVideos: boolean;
+  creatorVideoCount: number;
+  creatorVideos: JsonObject[];
+  hasProductVideo: boolean;
+  productVideoUrl: string;
+  isLive: boolean;
+  shopIsLive: boolean;
+  itemInLiveBag: boolean;
+  liveBagChecked: boolean;
+  liveBagTotalCount: number;
+  liveCheckScope: string;
+  liveSessionId: string;
+  liveRoomId: string;
+  liveTitle: string;
+  liveViewerCount: number;
+  liveCoverUrl: string;
+  livePlayUrl: string;
+  liveShareUrl: string;
+  liveHasCoin: boolean;
+  liveHasVoucher: boolean;
+  creatorHttpStatus: number;
+  detailHttpStatus: number;
+  shopLiveHttpStatus: number;
+  liveBagHttpStatus: number;
+  sessionExpired: boolean;
+  captchaRequired: boolean;
+  totalLatencyMs: number;
+  relatedVideoCount?: number;
+  relatedVideos?: JsonObject[];
+  liveBagMatchedItem?: JsonObject;
+  creatorVideosError?: string;
+  productDetailError?: string;
+  shopLiveError?: string;
+  liveBagError?: string;
+  [key: string]: any;
+}
+
+export interface ExecuteSignedRequestResponse {
+  httpStatus: number;
+  signedUrl: string;
+  country: string;
+  accountKey: string;
+  device?: JsonObject;
+  riskTokens?: JsonObject;
+  data: any;
+  refreshedCookie?: string;
+  signCostMs?: number;
+  totalLatencyMs?: number;
+  responseHeaders?: Record<string, string>;
+  [key: string]: any;
+}
+
 export interface GetAffiliateProductsRequest {
   cookie: CookieInput;
   keyword?: string;
@@ -673,15 +853,15 @@ export declare class MinSignClient {
 
   // Group 2: Products, Shops, Vouchers, Search, Recommendations & URL Tools
   resolveShopeeUrl(req: ResolveShopeeUrlRequest): Promise<ResolveShopeeUrlResponse>;
-  getProductDetail(req: GetProductDetailRequest): Promise<JsonObject>;
+  getProductDetail(req: GetProductDetailRequest): Promise<GetProductDetailResponse>;
   batchGetProductDetails(req: BatchGetProductDetailsRequest): Promise<BatchGetProductDetailsResponse>;
   getProductRatings(req: GetProductRatingsRequest): Promise<JsonObject>;
   getFlashSaleItems(req?: GetFlashSaleItemsRequest): Promise<JsonObject>;
   getRecommendProducts(req?: GetRecommendProductsRequest): Promise<JsonObject>;
   getSearchSuggestions(req: GetSearchSuggestionsRequest): Promise<JsonObject>;
-  getShopOverview(req: GetShopOverviewRequest): Promise<JsonObject>;
-  getShopProducts(req: GetShopProductsRequest): Promise<JsonObject>;
-  getShopNewestProducts(req: GetShopNewestProductsRequest): Promise<JsonObject>;
+  getShopOverview(req: GetShopOverviewRequest): Promise<GetShopOverviewResponse>;
+  getShopProducts(req: GetShopProductsRequest): Promise<GetShopProductsResponse>;
+  getShopNewestProducts(req: GetShopNewestProductsRequest): Promise<GetShopProductsResponse>;
   getShopVideos(req: GetShopVideosRequest): Promise<JsonObject>;
   getShopCategories(req: GetShopCategoriesRequest): Promise<JsonObject>;
   getShopVouchers(req: GetShopVouchersRequest): Promise<JsonObject>;
@@ -696,8 +876,8 @@ export declare class MinSignClient {
   claimShopVoucher(req: ClaimShopVoucherRequest): Promise<JsonObject>;
 
   // Group 4: Shopee Video Studio & Affiliate Marketing
-  uploadShopeeVideo(req: UploadShopeeVideoRequest): Promise<JsonObject>;
-  precheckVideoUpload(req: PrecheckVideoUploadRequest): Promise<JsonObject>;
+  uploadShopeeVideo(req: UploadShopeeVideoRequest): Promise<UploadShopeeVideoResponse>;
+  precheckVideoUpload(req: PrecheckVideoUploadRequest): Promise<PrecheckVideoUploadResponse>;
   getAffiliateProducts(req: GetAffiliateProductsRequest): Promise<JsonObject>;
   getAffiliateOfferList(req: GetAffiliateOfferListRequest): Promise<JsonObject>;
   getAffiliateCommissionReport(req: GetAffiliateCommissionReportRequest): Promise<JsonObject>;
@@ -728,8 +908,8 @@ export declare class MinSignClient {
   getAffiliatePaymentTax(req: JsonObject): Promise<JsonObject>;
   getAffiliateClickReport(req: JsonObject): Promise<JsonObject>;
   getAffiliateBilling(req: JsonObject): Promise<JsonObject>;
-  getProductCreatorVideos(req: JsonObject): Promise<JsonObject>;
-  checkProductVideoAndLive(req: JsonObject): Promise<JsonObject>;
+  getProductCreatorVideos(req: GetProductCreatorVideosRequest): Promise<GetProductCreatorVideosResponse>;
+  checkProductVideoAndLive(req: CheckProductVideoAndLiveRequest): Promise<CheckProductVideoAndLiveResponse>;
 
   // Group 9: API Tiet Kiem — Cloud Shopee Live Viewer Pool (v2.4.0, 7 signs/eye/hour)
   startEcoLiveBuff(req: StartEcoLiveBuffRequest): Promise<JsonObject>;
@@ -738,5 +918,5 @@ export declare class MinSignClient {
   scoreLiveCookies(req: ScoreLiveCookiesRequest): Promise<JsonObject>;
 
   // Group 7: Universal Signed HTTP Gateway (App + Web)
-  executeSignedRequest(req: ExecuteSignedRequestInput): Promise<JsonObject>;
+  executeSignedRequest(req: ExecuteSignedRequestInput): Promise<ExecuteSignedRequestResponse>;
 }
