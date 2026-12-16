@@ -66,6 +66,19 @@ export interface SignWebRequest {
   fetchLive?: boolean;
 }
 
+export interface SignIosRequest {
+  url: string;
+  body?: string;
+  country?: ShopeeCountry;
+  cookie?: CookieInput;
+  accountId?: string;
+  deviceId?: string;
+  brand?: string;
+  platform?: "ios" | "android";
+  proxy?: string;
+  fetchLive?: boolean;
+}
+
 export interface GetRiskTokenRequest {
   country?: ShopeeCountry;
   cookie?: CookieInput;
@@ -849,6 +862,7 @@ export declare class MinSignClient {
   removeLocalDevice(accountKey: string): Promise<JsonObject>;
   signRaw(req: SignRawRequest): Promise<JsonObject>;
   signWeb(req: SignWebRequest): Promise<JsonObject>;
+  signIos(req: SignIosRequest): Promise<JsonObject>;
   getRiskToken(req?: GetRiskTokenRequest): Promise<JsonObject>;
 
   // Group 2: Products, Shops, Vouchers, Search, Recommendations & URL Tools

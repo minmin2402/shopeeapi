@@ -96,6 +96,7 @@ extern char* MinSign_ListLocalDevices(void);
 extern char* MinSign_RemoveLocalDevice(cchar_t* accountKeyOrJson);
 extern char* MinSign_SignRaw(cchar_t* reqJson);
 extern char* MinSign_SignWeb(cchar_t* reqJson);
+extern char* MinSign_SignIos(cchar_t* reqJson);
 extern char* MinSign_GetRiskToken(cchar_t* reqJson);
 extern void MinSign_Free(char* ptr);
 extern char* MinSign_GetProductDetail(cchar_t* reqJson);

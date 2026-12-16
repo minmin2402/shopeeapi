@@ -41,6 +41,7 @@ class MinSignClient {
 
     // v2.0.0 C-ABI bindings (13 new production APIs)
     this._fnSignWeb = MinSignClient._bindOptional(lib, "void* MinSign_SignWeb(const char* reqJson)");
+    this._fnSignIos = MinSignClient._bindOptional(lib, "void* MinSign_SignIos(const char* reqJson)");
     this._fnResolveShopeeUrl = MinSignClient._bindOptional(lib, "void* MinSign_ResolveShopeeUrl(const char* reqJson)");
     this._fnBatchGetProductDetails = MinSignClient._bindOptional(lib, "void* MinSign_BatchGetProductDetails(const char* reqJson)");
     this._fnGetProductRatings = MinSignClient._bindOptional(lib, "void* MinSign_GetProductRatings(const char* reqJson)");
@@ -178,6 +179,7 @@ class MinSignClient {
   removeLocalDevice(accountKey) { return this.invoke("remove_local_device", { accountKey }); }
   signRaw(req) { return this.invoke("sign_raw", req); }
   signWeb(req) { return this._callExportAsync(this._fnSignWeb, "sign_web", req); }
+  signIos(req) { return this._callExportAsync(this._fnSignIos, "sign_ios", req); }
   getRiskToken(req = {}) { return this._callExportAsync(this._fnGetRiskToken, "get_risk_token", req); }
 
   // Group 2: Products, Shops, Vouchers, Search, Recommendations & URL Tools

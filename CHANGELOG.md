@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2.5.0] — 2026-12-16
+
+### Added — Shopee iOS Mach-O SAP v2 Signing (`MinSign_SignIos` & uTLS `HelloIOS_Auto`)
+- **iOS Signing Engine Integration (`/api/v1/sign-ios` & `"platform": "ios"`)**:
+  - Added C-ABI export `MinSign_SignIos(reqJson)` and `platform: "ios"` support across `SignRaw`, `ExecuteSignedRequest`, Python (`sign_ios`), and Node.js (`signIos`, `SignIosRequest`).
+  - Added `utls.HelloIOS_Auto` TLS fingerprint (`"ios"` / `"safari"` / `"safari15_5"`) and automatic `iosHeaders` (`User-Agent: iOS app Shopee appver=38640 ...`, `spp-network-sap-enable: 1`, `x-sap-ri`, `x-sap-s`) when `platform: "ios"` is used.
+  - Rebuilt `bin/win-x64/minsign_sdk.dll` and updated `DOCS_MINSIGN_NATIVE_SDK.md`.
+
 ## [2.4.5] — 2026-12-13
 
 ### Sync Release — Shopee App `3.87.12` (`38712`) Alignment

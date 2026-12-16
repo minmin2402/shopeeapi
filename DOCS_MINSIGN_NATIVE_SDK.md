@@ -1,14 +1,9 @@
-# Tài Liệu Tích Hợp Bộ Thư Viện Gốc Đa Ngôn Ngữ — MinSign Native Universal SDK (`minsign_sdk.dll` v2.4.0)
+# Tài Liệu Tích Hợp Bộ Thư Viện Gốc Đa Ngôn Ngữ — MinSign Native Universal SDK (`minsign_sdk.dll` v1.5.0)
 
-**Phiên bản:** `2.4.0` (Windows x64 Native Shared Library — C-ABI Standard · **60 Hàm Dựng Sẵn**)  
-**Tài Liệu Web Tương Tác Chính Thức:** [**`https://vip-sign.minmintool.site/docs/minsign-native-sdk`**](https://vip-sign.minmintool.site/docs/minsign-native-sdk)  
+**Phiên bản:** `1.5.0` (Windows x64 Native Shared Library — C-ABI Standard · **31 Hàm Dựng Sẵn**)  
 **Máy chủ Ký Bảo Mật Mặc Định:** `https://vip-sign.minmintool.site` (Yêu cầu mã `X-API-Key`)  
 **Hỗ trợ 8 Thị trường Shopee:** `VN`, `TW`, `PH`, `MY`, `TH`, `ID`, `SG`, `BR`  
 **Ngôn ngữ tương thích 100%:** `C# (.NET Framework / .NET 6-9)`, `Python`, `Node.js / Electron`, `C / C++`, `Delphi`, `AutoIt`, `PHP FFI`, `Rust`, `Java JNA`, `Go`...
-
-> **KHUYẾN NGHỊ KỸ THUẬT VỀ BUFF MẮT SHOPEE LIVE (`API TIẾT KIỆM` — 7 LƯỢT KÝ / 1 MẮT / 1 TIẾNG):**  
-> Cơ chế đếm mắt xem thực của Shopee Live yêu cầu phải **giữ kết nối WebSocket liên tục không ngắt quãng** và gửi **các gói lệnh nhị phân rất khắt khe về phía Shopee** (`joinv2` → `Aegis HMAC` → `SWITCH_SESSION_REQ` → `Wire Protobuf HB_REQ 5s` → `SZTracker reportPB`). Nếu tự giữ kết nối cục bộ từ máy khách, mạng chập chờn hoặc khi Shopee thay đổi tham số lệnh sẽ rất khó tự chỉnh sửa kịp và tốn hàng trăm lượt ký lẻ.  
-> Hãy sử dụng nhóm hàm **API Tiết Kiệm** mới trong `v2.4.0`: `start_eco_live_buff`, `get_eco_live_buff_status`, `stop_eco_live_buff` và `score_live_cookies` — bạn chỉ cần truyền Cookie & Proxy, máy chủ Cloud sẽ duy trì kết nối liên tục trọn gói **7 lượt ký / 1 mắt / 60 phút** (~11,7 VNĐ/mắt/giờ ở gói Basic).
 
 ---
 
@@ -113,11 +108,6 @@ Tất cả các hàm đều có thể gọi trực tiếp qua hàm C-ABI riêng 
 | | `MinSign_BuffLiveView(json)` | `buff_live_view` | **[MỚI v1.4]** Thực thi 1 phiên xem Live trọn vẹn: `joinv2` $\rightarrow$ kéo FLV/HLS stream $\rightarrow$ WebSocket `wss://live-ws.<dom>/im/v1/comet` gửi Wire Protobuf `HB_REQ` (`type=1000`) $\rightarrow$ `SZTracker` `reportPB` (`10002`/`10003`/`10007`) $\rightarrow$ `like`/`exit`. |
 | | `MinSign_BuffLiveBatch(json)` | `buff_live_batch` | **[MỚI v1.4]** Goroutine Worker Pool đa luồng xoay vòng `proxies[]` & `cookies[]` đẩy đồng thời nhiều lượt xem / giữ mắt CCU Live. |
 | **6. Cổng Ký Mở Rộng** | `MinSign_ExecuteSignedRequest(json)` | `execute_signed_request` | **Hàm vạn năng**: Cho phép coder truyền bất kỳ URL API Shopee GET/POST nào — SDK tự gắn máy cố định của Acc, tự xin chữ ký Server và tự bắn qua Proxy bằng `uTLS` Android! |
-
-> **Tool Desktop Mẫu Mã Nguồn Mở Cho Shopee Live (`MinShopee Live Studio Client`):**
-> - Mã nguồn Python + UI đầy đủ trên GitHub: **[https://github.com/minmin2402/shopee-live-client](https://github.com/minmin2402/shopee-live-client)**
-> - Tải bản đóng gói sẵn `.EXE` (Windows x64 — chỉ cần điền `X-API-Key` là chạy ngay): **[https://vip-sign.minmintool.site/docs/MinShopee_Live_Client_v1.0_win_x64.zip](https://vip-sign.minmintool.site/docs/MinShopee_Live_Client_v1.0_win_x64.zip)**
-> - Hỗ trợ sẵn: Quản lý & chấm điểm trường Cookie (`0–100đ`, kiểm tra đủ `SPC_ST` + `SPC_U` để giữ UID thật không rớt `uid=0`), gán Proxy `1 Acc : 1 Proxy` hoặc `N Dòng Acc : 1 Proxy`, đếm chỉ số phòng Live thời gian thực và chạy giữ mắt WebSocket đa luồng.
 
 ---
 
@@ -702,3 +692,15 @@ for row in batch["results"]:
 ---
 
 *Bản quyền thuộc Hệ thống Ký Bảo Mật & API Shopee — **MinSign Cloud (`https://vip-sign.minmintool.site`)**.*
+
+
+---
+
+## Chế Độ Ký iOS (`MinSign_SignIos` / `platform: "ios"` — ShopeePH 3.86.40 + uTLS iOS)
+
+Từ bản cập nhật **2026-12-16**, `minsign_sdk.dll` hỗ trợ đầy đủ **Chữ ký iOS Mach-O SAP v2** (`POST /api/v1/sign-ios`) kèm tầng mạng **uTLS iOS (`HelloIOS_Auto`)**:
+
+1. **Hàm C-ABI mới:** `MinSign_SignIos(reqJson)` (nhận JSON chuẩn như `MinSign_SignRaw`, tự động ép `platform: "ios"`, `brand: "Apple"`, trả về `headers` + `iosHeaders` gồm `x-sap-ri`, `x-sap-s`, `User-Agent` iOS `appver=38640`, `spp-network-sap-enable: 1`).
+2. **Dùng trong `SignRaw` / `ExecuteSignedRequest` / Python `sign_ios(...)`:**
+   - Truyền `"platform": "ios"` (hoặc gọi `sdk.sign_ios(...)` trong `wrappers/python/minsign_sdk.py`).
+   - Khi gọi `ExecuteSignedRequest` với `"platform": "ios"`, DLL tự động gắn `iosHeaders` và chuyển sang uTLS `HelloIOS_Auto` (`safari`/iOS fingerprint).
