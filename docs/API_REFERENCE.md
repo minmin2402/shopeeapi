@@ -1096,3 +1096,22 @@ Concurrently checks whether a Shopee product has **Creator Showcase Videos**, an
 
 ### 60. `score_live_cookies` (`MinSign_ScoreLiveCookies`)
 - **Cost:** `0` sign units. Scores cookies (`0–100`), flags missing Mobile `SPC_ST`, auto-patches `SPC_U=-` from `userid`, and previews proxy assignments.
+
+---
+
+## Group 10: Shopee iOS Mach-O Signing (`v2.5.0`)
+
+### 61. `sign_ios` (`MinSign_SignIos`)
+- **Cost:** `1` sign unit. Calls `POST /api/v1/sign-ios` on MinSign Cloud (iOS Mach-O SAP v2 signer, `appver=38640`, iPhone device catalog) and returns `iosHeaders`, `xSapRi`, `xSapSec`, and iPhone `device` metadata.
+- **Also available via `"platform": "ios"`:** Pass `"platform": "ios"` in `MinSign_SignRaw`, `MinSign_ExecuteSignedRequest`, `MinSign_GetLiveSessionDetail`, `MinSign_BuffLiveView`, or `MinSign_BuffLiveBatch` to automatically use `/api/v1/sign-ios`, `utls.HelloIOS_Auto`, and iOS `User-Agent` (`iOS app Shopee appver=38640 ... platform=native_ios os_ver=18.1`).
+- **Input JSON (`MinSign_SignIos`):**
+```json
+{
+  "url": "https://mall.shopee.vn/api/v4/pdp/get_pc?item_id=53652281803&shop_id=1378991072",
+  "method": "GET",
+  "country": "VN",
+  "cookie": "SPC_F=...; SPC_ST=...; SPC_U=...;",
+  "body": ""
+}
+```
+

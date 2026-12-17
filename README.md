@@ -1,15 +1,15 @@
 🌐 **Languages:** [English](README.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh.md)
 
-# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.4.0)
+# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.5.0)
 
-[![Release](https://img.shields.io/badge/Release-v2.4.0%20%C2%B7%2060%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v2.5.0%20%C2%B7%2061%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
 [![Interactive Web Docs](https://img.shields.io/badge/Interactive%20Web%20Docs-vip--sign.minmintool.site%2Fdocs%2Fminsign--native--sdk-EA580C?style=for-the-badge)](https://vip-sign.minmintool.site/docs/minsign-native-sdk)
 [![Wrappers](https://img.shields.io/badge/7%20Languages-Python%20%7C%20Node%2FTS%20%7C%20C%23%20%7C%20C%2B%2B%20%7C%20PHP%20%7C%20Go%20%7C%20Java-10B981?style=for-the-badge)](./docs/QUICKSTART_BY_LANGUAGE.md)
 [![Shopee Regions](https://img.shields.io/badge/8%20Shopee%20Regions-VN%20%7C%20ID%20%7C%20TH%20%7C%20MY%20%7C%20PH%20%7C%20SG%20%7C%20TW%20%7C%20BR-EE4D2D?style=for-the-badge)](#supported-shopee-regions)
-[![Dual Signer](https://img.shields.io/badge/Dual%20Signer-App%20Mobile%20%2B%20Web%20Chrome%20131-2563EB?style=for-the-badge)](#dual-signing-architecture)
+[![Triple Signer](https://img.shields.io/badge/Triple%20Signer-Android%20%2B%20iOS%20Mach--O%20%2B%20Web%20Chrome%20131-2563EB?style=for-the-badge)](#dual-signing-architecture)
 [![Get X-API-Key](https://img.shields.io/badge/Get%20X--API--Key-vip--sign.minmintool.site-F59E0B?style=for-the-badge)](https://vip-sign.minmintool.site)
 
-**One native Windows x64 C-ABI library (`minsign_sdk.dll`) — 60 production Shopee, Eco Cloud Live Buff (`7 signs / 1 eye / 1 hour`), MCN & Shopee Affiliate APIs, 7 first-class language wrappers, 8 Shopee regions, and Dual App + Web Security Signing.**
+**One native Windows x64 C-ABI library (`minsign_sdk.dll`) — 61 production Shopee APIs (including iOS Mach-O SAP v2 signing `MinSign_SignIos`), Eco Cloud Live Buff (`7 signs / 1 eye / 1 hour`), MCN & Shopee Affiliate APIs, 7 first-class language wrappers, 8 Shopee regions, and Triple App (Android + iOS) + Web Security Signing.**
 
 Skip browser automation, emulators, and fragile reverse-engineering scripts. Ship high-throughput Shopee scrapers, Affiliate bots, Live Commerce pipelines, Visual Search tools, and Video automation directly from **Python, Node.js/TypeScript, C#, C++, PHP 8+ FFI, Go, or Java JNA** using a single zero-runtime DLL with native `uTLS` fingerprinting, sticky Android device vaulting, and multi-threaded Go worker pools.
 

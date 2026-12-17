@@ -6,13 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
-## [2.5.0] — 2026-12-16
+## [2.5.0] — 2026-12-18
 
 ### Added — Shopee iOS Mach-O SAP v2 Signing (`MinSign_SignIos` & uTLS `HelloIOS_Auto`)
 - **iOS Signing Engine Integration (`/api/v1/sign-ios` & `"platform": "ios"`)**:
-  - Added C-ABI export `MinSign_SignIos(reqJson)` and `platform: "ios"` support across `SignRaw`, `ExecuteSignedRequest`, Python (`sign_ios`), and Node.js (`signIos`, `SignIosRequest`).
-  - Added `utls.HelloIOS_Auto` TLS fingerprint (`"ios"` / `"safari"` / `"safari15_5"`) and automatic `iosHeaders` (`User-Agent: iOS app Shopee appver=38640 ...`, `spp-network-sap-enable: 1`, `x-sap-ri`, `x-sap-s`) when `platform: "ios"` is used.
-  - Rebuilt `bin/win-x64/minsign_sdk.dll` and updated `DOCS_MINSIGN_NATIVE_SDK.md`.
+  - Added C-ABI export `MinSign_SignIos(reqJson)` (`sign_ios` in `MinSign_Invoke`) and `"platform": "ios"` support across `SignRaw`, `ExecuteSignedRequest`, `GetLiveSessionDetail`, `BuffLiveView`, `BuffLiveBatch`, Python (`sign_ios`), and Node.js (`signIos`, `SignIosRequest`).
+  - Added `utls.HelloIOS_Auto` TLS fingerprint (`"ios"` / `"safari"` / `"safari15_5"`) and automatic `iosHeaders` (`User-Agent: iOS app Shopee appver=38640 ... platform=native_ios os_ver=18.1`, `spp-network-sap-enable: 1`, `x-sap-ri`, `x-sap-sec`) when `platform: "ios"` is used.
+  - Updated `live_viewer.go` to send iOS `client-info` (`os=1;os_version=18.1;client_version=38640;platform=2`), iOS `User-Agent`, and iOS `rcmd/collect` metadata when `platform: "ios"`.
+  - Rebuilt `bin/minsign_sdk.dll` (`20,022,447` bytes) and updated `include/minsign_sdk.h`, `README.md`, `README.vi.md`, and `docs/API_REFERENCE.md`.
 
 ## [2.4.5] — 2026-12-13
 
