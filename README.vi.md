@@ -1,9 +1,9 @@
 🌐 **Ngôn ngữ:** [English](README.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh.md)
 
-# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.5.0)
+# ShopeeAPI — MinSign Native Universal SDK (`minsign_sdk.dll` v2.6.0)
 
-[![Release](https://img.shields.io/badge/Release-v2.5.0%20%C2%B7%2061%20APIs-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
-[![Web Docs](https://img.shields.io/badge/Web%20Docs%20T%C6%B0%C6%A1ng%20T%C3%A1c-vip--sign.minmintool.site%2Fdocs%2Fminsign--native--sdk-EA580C?style=for-the-badge)](https://vip-sign.minmintool.site/docs/minsign-native-sdk)
+[![Release](https://img.shields.io/badge/Release-v2.6.0%20%C2%B7%2081%20APIs%20%2885%20Exports%29-8B5CF6?style=for-the-badge)](./CHANGELOG.md)
+[![Web Docs](https://img.shields.io/badge/Interactive%20API%20Explorer-vip--sign.minmintool.site%2Fapi--docs-EA580C?style=for-the-badge)](https://vip-sign.minmintool.site/api-docs)
 [![Wrappers](https://img.shields.io/badge/7%20Ng%C3%B4n%20Ng%E1%BB%AF-Python%20%7C%20Node%2FTS%20%7C%20C%23%20%7C%20C%2B%2B%20%7C%20PHP%20%7C%20Go%20%7C%20Java-10B981?style=for-the-badge)](./docs/QUICKSTART_BY_LANGUAGE.md)
 [![Shopee Regions](https://img.shields.io/badge/8%20Th%E1%BB%8B%20Tr%C6%B0%E1%BB%9Dng-VN%20%7C%20ID%20%7C%20TH%20%7C%20MY%20%7C%20PH%20%7C%20SG%20%7C%20TW%20%7C%20BR-EE4D2D?style=for-the-badge)](#8-thị-trường-shopee-hỗ-trợ)
 [![Triple Signer](https://img.shields.io/badge/K%C3%BD%203%20N%E1%BB%81n%20T%E1%BA%A3ng-Android%20%2B%20iOS%20Mach--O%20%2B%20Web%20Chrome%20131-2563EB?style=for-the-badge)](#kiến-trúc-ký-kép-app--web)

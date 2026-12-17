@@ -152,6 +152,26 @@ extern char* MinSign_GetEcoLiveBuffStatus(cchar_t* reqJson);
 extern char* MinSign_StopEcoLiveBuff(cchar_t* reqJson);
 extern char* MinSign_ScoreLiveCookies(cchar_t* reqJson);
 extern char* MinSign_ExecuteSignedRequest(cchar_t* reqJson);
+extern char* MinSign_AddToCart(cchar_t* reqJson);
+extern char* MinSign_UpdateCartItem(cchar_t* reqJson);
+extern char* MinSign_RemoveCartItems(cchar_t* reqJson);
+extern char* MinSign_GetCheckoutQuick(cchar_t* reqJson);
+extern char* MinSign_GetCheckoutDetail(cchar_t* reqJson);
+extern char* MinSign_GetOrderList(cchar_t* reqJson);
+extern char* MinSign_GetOrderDetail(cchar_t* reqJson);
+extern char* MinSign_CancelOrder(cchar_t* reqJson);
+extern char* MinSign_ConfirmOrderReceive(cchar_t* reqJson);
+extern char* MinSign_FollowShop(cchar_t* reqJson);
+extern char* MinSign_UnfollowShop(cchar_t* reqJson);
+extern char* MinSign_LikeItem(cchar_t* reqJson);
+extern char* MinSign_CommentShopeeLive(cchar_t* reqJson);
+extern char* MinSign_LikeShopeeLive(cchar_t* reqJson);
+extern char* MinSign_ExitLiveSession(cchar_t* reqJson);
+extern char* MinSign_LikeShopeeVideo(cchar_t* reqJson);
+extern char* MinSign_CommentShopeeVideo(cchar_t* reqJson);
+extern char* MinSign_CheckVideoDownloadable(cchar_t* reqJson);
+extern char* MinSign_GetAccountVouchers(cchar_t* reqJson);
+extern char* MinSign_GetBuyerAddressList(cchar_t* reqJson);
 extern char* MinSign_Invoke(cchar_t* action, cchar_t* reqJson);
 
 #ifdef __cplusplus

@@ -1115,3 +1115,49 @@ Concurrently checks whether a Shopee product has **Creator Showcase Videos**, an
 }
 ```
 
+---
+
+## Group 11: Cart & Checkout (`v2.6.0` · Supports `"platform": "android" | "ios"`)
+
+- **62. `add_to_cart` (`MinSign_AddToCart`)** — `POST /api/v4/cart/add_to_cart_with_validations`. Input: `{"cookie": "...", "shopId": 123, "itemId": 456, "modelId": 789, "quantity": 1, "platform": "ios"}`.
+- **63. `update_cart_item` (`MinSign_UpdateCartItem`)** — `POST /api/v4/cart/update`. Input: `{"cookie": "...", "shopId": 123, "itemId": 456, "modelId": 789, "quantity": 2}`.
+- **64. `remove_cart_items` (`MinSign_RemoveCartItems`)** — `POST /api/v4/cart/remove`. Input: `{"cookie": "...", "shopId": 123, "itemId": 456, "modelId": 789}` (or `"itemIds": [...]`).
+- **65. `get_checkout_quick` (`MinSign_GetCheckoutQuick`)** — `POST /api/v4/checkout/get_quick`. Input: `{"cookie": "...", "payload": {...}}`.
+- **66. `get_checkout_detail` (`MinSign_GetCheckoutDetail`)** — `POST /api/v4/checkout/get`. Input: `{"cookie": "...", "payload": {...}}`.
+
+---
+
+## Group 12: Buyer Orders (`v2.6.0`)
+
+- **67. `get_order_list` (`MinSign_GetOrderList`)** — `GET /api/v4/order/get_all_order_and_checkout_list`. Input: `{"cookie": "...", "listType": 3, "limit": 20, "offset": 0}`.
+- **68. `get_order_detail` (`MinSign_GetOrderDetail`)** — `GET /api/v4/order/get_order_detail`. Input: `{"cookie": "...", "orderId": 240817766213849}`.
+- **69. `cancel_order` (`MinSign_CancelOrder`)** — `POST /api/v4/order/cancel_order`. Input: `{"cookie": "...", "orderId": 240817766213849, "cancelReason": 0, "shopId": 123}`.
+- **70. `confirm_order_receive` (`MinSign_ConfirmOrderReceive`)** — `POST /api/v4/order/confirm_order_receive`. Input: `{"cookie": "...", "orderId": 240817766213849}`.
+
+---
+
+## Group 13: Social & Engagement (`v2.6.0`)
+
+- **71. `follow_shop` (`MinSign_FollowShop`)** — `POST /api/v4/shop/follow`. Input: `{"cookie": "...", "shopId": 123}`.
+- **72. `unfollow_shop` (`MinSign_UnfollowShop`)** — `POST /api/v4/shop/unfollow`. Input: `{"cookie": "...", "shopId": 123}`.
+- **73. `like_item` (`MinSign_LikeItem`)** — `POST /api/v4/item/like`. Input: `{"cookie": "...", "shopId": 123, "itemId": 456, "like": true}`.
+
+---
+
+## Group 14: Shopee Live & Video Actions (`v2.6.0`)
+
+- **74. `comment_shopee_live` (`MinSign_CommentShopeeLive`)** — `POST live.<dom>/api/v1/session/{id}/msg/send`. Input: `{"cookie": "...", "sessionId": "45713465", "content": "Hello!"}`.
+- **75. `like_shopee_live` (`MinSign_LikeShopeeLive`)** — `POST live.<dom>/api/v1/session/{id}/like`. Input: `{"cookie": "...", "sessionId": "45713465", "likeCount": 5}`.
+- **76. `exit_live_session` (`MinSign_ExitLiveSession`)** — `POST live.<dom>/api/v1/session/{id}/exit`. Input: `{"sessionId": "45713465"}`.
+- **77. `like_shopee_video` (`MinSign_LikeShopeeVideo`)** — `POST sv.<dom>/api/v2/video/like`. Input: `{"cookie": "...", "videoId": "...", "like": true}`.
+- **78. `comment_shopee_video` (`MinSign_CommentShopeeVideo`)** — `POST sv.<dom>/api/v2/comment/create`. Input: `{"cookie": "...", "videoId": "...", "content": "Nice!"}`.
+- **79. `check_video_downloadable` (`MinSign_CheckVideoDownloadable`)** — `POST sv.<dom>/api/v2/video/downloadable`. Input: `{"videoId": "..."}`.
+
+---
+
+## Group 15: Account Vouchers & Addresses (`v2.6.0`)
+
+- **80. `get_account_vouchers` (`MinSign_GetAccountVouchers`)** — `GET /api/v2/voucher_wallet/get_user_vouchers`. Input: `{"cookie": "...", "limit": 20, "offset": 0}`.
+- **81. `get_buyer_address_list` (`MinSign_GetBuyerAddressList`)** — `GET /api/v1/addresses`. Input: `{"cookie": "..."}`.
+
+

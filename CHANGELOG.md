@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2.6.0] — 2026-12-18
+
+### Added — 20 New Shopee Commerce, Order, Social, Live & Video Wrappers (85 C-ABI Exports)
+- **Cart & Checkout (`5` APIs):** `MinSign_AddToCart` (`add_to_cart`), `MinSign_UpdateCartItem` (`update_cart_item`), `MinSign_RemoveCartItems` (`remove_cart_items`), `MinSign_GetCheckoutQuick` (`get_checkout_quick`), `MinSign_GetCheckoutDetail` (`get_checkout_detail`).
+- **Buyer Orders (`4` APIs):** `MinSign_GetOrderList` (`get_order_list`), `MinSign_GetOrderDetail` (`get_order_detail`), `MinSign_CancelOrder` (`cancel_order`), `MinSign_ConfirmOrderReceive` (`confirm_order_receive`).
+- **Social & Engagement (`3` APIs):** `MinSign_FollowShop` (`follow_shop`), `MinSign_UnfollowShop` (`unfollow_shop`), `MinSign_LikeItem` (`like_item`).
+- **Shopee Live Actions (`3` APIs):** `MinSign_CommentShopeeLive` (`comment_shopee_live`), `MinSign_LikeShopeeLive` (`like_shopee_live`), `MinSign_ExitLiveSession` (`exit_live_session`).
+- **Shopee Video & Account (`5` APIs):** `MinSign_LikeShopeeVideo` (`like_shopee_video`), `MinSign_CommentShopeeVideo` (`comment_shopee_video`), `MinSign_CheckVideoDownloadable` (`check_video_downloadable`), `MinSign_GetAccountVouchers` (`get_account_vouchers`), `MinSign_GetBuyerAddressList` (`get_buyer_address_list`).
+- All 20 functions support `"platform": "android" | "ios"`, sticky `devices_vault.json`, and `MinSign_Invoke`.
+- Added Interactive Categorized API Explorer at `https://vip-sign.minmintool.site/api-docs`.
+- Rebuilt `bin/minsign_sdk.dll` (`20,213,278` bytes) and `include/minsign_sdk.h` (`6,889` bytes).
+
+---
+
 ## [2.5.0] — 2026-12-18
 
 ### Added — Shopee iOS Mach-O SAP v2 Signing (`MinSign_SignIos` & uTLS `HelloIOS_Auto`)
