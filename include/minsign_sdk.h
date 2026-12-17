@@ -172,6 +172,8 @@ extern char* MinSign_CommentShopeeVideo(cchar_t* reqJson);
 extern char* MinSign_CheckVideoDownloadable(cchar_t* reqJson);
 extern char* MinSign_GetAccountVouchers(cchar_t* reqJson);
 extern char* MinSign_GetBuyerAddressList(cchar_t* reqJson);
+extern char* MinSign_ListShopeeAPIs(void);
+extern char* MinSign_CallShopeeAPI(cchar_t* reqJson);
 extern char* MinSign_Invoke(cchar_t* action, cchar_t* reqJson);
 
 #ifdef __cplusplus

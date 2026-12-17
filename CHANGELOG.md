@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2.7.0] — 2026-12-18
+
+### Added — Full 413 Shopee Endpoint Registry (`MinSign_ListShopeeAPIs` & `MinSign_CallShopeeAPI`) + 8-Country Matrix
+- **Complete 413-API Catalog (`pkg/minsign/shopee_catalog.go`):** Added all 413 Shopee endpoints across 18 categories (Signing, Cookies, Affiliate, Products, Search, Shop, Cart, Checkout, Buyer Orders, Seller, Video, Vouchers/Coins, Shopee Chat, Account/Login, Security/KYC, Notifications, Shopee Live, AIGC Try-On) with full 8-country domain routing (`VN`, `ID`, `TH`, `MY`, `PH`, `SG`, `TW`, `BR`) and `"platform": "android" | "ios" | "web"`.
+- **New C-ABI Exports (`87` total):** `MinSign_ListShopeeAPIs()` and `MinSign_CallShopeeAPI(reqJson)`, plus automatic fallback in `MinSign_Invoke(slug, reqJson)` for all 413 slugs.
+- **Full Documentation:** Added [`docs/SHOPEE_413_ENDPOINTS.md`](./docs/SHOPEE_413_ENDPOINTS.md) with all 413 endpoints and the 8-country domain matrix.
+- Rebuilt `bin/minsign_sdk.dll` (`20,339,162` bytes) and `include/minsign_sdk.h` (`6,986` bytes).
+
+---
+
 ## [2.6.0] — 2026-12-18
 
 ### Added — 20 New Shopee Commerce, Order, Social, Live & Video Wrappers (85 C-ABI Exports)
