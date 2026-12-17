@@ -95,6 +95,25 @@ flowchart LR
 
 ---
 
+## Danh Mục API Shopee Trực Tiếp Theo Nhóm (Ký Android / iOS / Web)
+
+Truyền bất kỳ URL Shopee nào dưới đây vào `POST /api/v1/sign` (Android `3.87.12`), `POST /api/v1/sign-ios` (iOS Mach-O `3.86.40` — khuyến nghị vì ít gặp lỗi `418` hơn), `POST /api/v1/sign-web` (Chrome 131), hoặc gọi hàm tương ứng trong `minsign_sdk.dll` (`v2.6.0`):
+
+| Nhóm API | Endpoint Shopee Gốc | Method | Hàm SDK (`minsign_sdk.dll`) |
+| :--- | :--- | :--- | :--- |
+| **01. Ký & Bảo mật** | `/api/v1/sign` · `/api/v1/sign-ios` · `/api/v1/sign-web` | `POST` | `MinSign_SignRaw` / `MinSign_SignIos` / `MinSign_SignWeb` |
+| **02. Tài khoản & Ví** | `mall.shopee.{dom}/api/v4/account/basic/get_account_info` · `/api/v2/voucher_wallet/get_user_vouchers` · `/api/v1/addresses` | `GET` | `MinSign_GetAccountProfile` · `MinSign_GetAccountVouchers` · `MinSign_GetBuyerAddressList` |
+| **03. Sản phẩm & Tìm kiếm** | `mall.shopee.{dom}/api/v4/pdp/get_pc` · `/api/v4/search/search_items` · `/api/v2/item/get_ratings` · `/api/v4/flash_sale/flash_sale_batch_get_items` | `GET` | `MinSign_GetProductDetail` · `MinSign_SearchProducts` · `MinSign_GetProductRatings` · `MinSign_GetFlashSaleItems` |
+| **04. Gian hàng & Voucher** | `mall.shopee.{dom}/api/v4/shop/get_shop_base_v2` · `/api/v4/shop/rcmd_items` · `/api/v4/voucher_wallet/get_shop_vouchers` · `/api/v2/voucher_wallet/save_voucher` | `GET/POST` | `MinSign_GetShopOverview` · `MinSign_GetShopProducts` · `MinSign_GetShopVouchers` · `MinSign_ClaimShopVoucher` |
+| **05. Giỏ hàng & Checkout** | `mall.shopee.{dom}/api/v4/cart/add_to_cart_with_validations` · `/api/v4/cart/get` · `/api/v4/cart/update` · `/api/v4/cart/remove` · `/api/v4/checkout/get_quick` · `/api/v4/checkout/get` | `POST` | `MinSign_AddToCart` · `MinSign_GetCartSummary` · `MinSign_UpdateCartItem` · `MinSign_RemoveCartItems` · `MinSign_GetCheckoutQuick` · `MinSign_GetCheckoutDetail` |
+| **06. Đơn hàng người mua** | `mall.shopee.{dom}/api/v4/order/get_all_order_and_checkout_list` · `/api/v4/order/get_order_detail` · `/api/v4/order/cancel_order` · `/api/v4/order/confirm_order_receive` | `GET/POST` | `MinSign_GetOrderList` · `MinSign_GetOrderDetail` · `MinSign_CancelOrder` · `MinSign_ConfirmOrderReceive` |
+| **07. Tương tác (Social)** | `mall.shopee.{dom}/api/v4/shop/follow` · `/api/v4/shop/unfollow` · `/api/v4/item/like` | `POST` | `MinSign_FollowShop` · `MinSign_UnfollowShop` · `MinSign_LikeItem` |
+| **08. Affiliate & MCN** | `affiliate.shopee.{dom}/api/v3/gql` · `/api/v3/offer/product/list` · `mcn.affiliate.{dom}/api/...` | `GET/POST` | `MinSign_ConvertAffiliateLink` · `MinSign_GetAffiliateOfferList` · `MinSign_GetMcnPartnershipStatus` |
+| **09. Shopee Video** | `sv.shopee.{dom}/api/v2/video/precheck` · `/api/v2/video/createPost` · `/api/v2/timeline/single` · `/api/v2/video/like` · `/api/v2/comment/create` | `GET/POST` | `MinSign_PrecheckVideoUpload` · `MinSign_UploadShopeeVideo` · `MinSign_GetVideoDetail` · `MinSign_LikeShopeeVideo` · `MinSign_CommentShopeeVideo` |
+| **10. Shopee Live** | `live.shopee.{dom}/api/v1/session/{id}/joinv2` · `/items` · `/msg/send` · `/like` · `/exit` · `/api/v1/live-buff/start` | `GET/POST` | `MinSign_GetLiveSessionDetail` · `MinSign_GetLiveBagItems` · `MinSign_CommentShopeeLive` · `MinSign_LikeShopeeLive` · `MinSign_StartEcoLiveBuff` |
+
+---
+
 ## Lấy Mã `X-API-Key` Để Sử Dụng
 
 1. Truy cập cổng dịch vụ chính thức: **[https://vip-sign.minmintool.site](https://vip-sign.minmintool.site)** (hỗ trợ Tiếng Việt, Tiếng Anh & Tiếng Thái).
