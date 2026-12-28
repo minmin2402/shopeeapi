@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2.7.1] — 2026-12-28
+
+### Added — Shopee Video AI-Generated Label (`is_creator_claim_aigc`) + iOS Signing in `MinSign_UploadShopeeVideo`
+- **AI-Generated Content Disclosure (`is_creator_claim_aigc`):** Added `isCreatorClaimAigc` (also accepts `is_creator_claim_aigc` and `isAiLabeled`) to both `MinSign_UploadShopeeVideo` (`upload_shopee_video`) and `MinSign_PrecheckVideoUpload` (`precheck_video_upload`). Automatically applied to both `/api/v2/biz/post/precheck` and `/api/v2/biz/post/create` (normal & duet modes) alongside `products[]` affiliate tags, keeping the flow at **2 signs/post**.
+- **iOS Signing Support for Video Upload (`"platform": "ios"`):** Added `"platform": "android" | "ios"` to `MinSign_UploadShopeeVideo`, `MinSign_PrecheckVideoUpload`, and `MinSign_BindAccountDevice`, routing through `/api/v1/sign-ios` with Safari iOS TLS fingerprint and automatic Web-Poison cookie stripping to reduce `HTTP 418` blocks.
+- **Wrappers & Example:** Updated Python (`wrappers/python/minsign_sdk.py`) and TypeScript (`wrappers/nodejs/minsign_sdk.d.ts`) signatures, and added `examples/upload_shopee_video_ios_aigc_th.py`.
+- Rebuilt `bin/minsign_sdk.dll` (`20,363,006` bytes) and `include/minsign_sdk.h` (`6,986` bytes).
+
+---
+
 ## [2.7.0] — 2026-12-18
 
 ### Added — Full 413 Shopee Endpoint Registry (`MinSign_ListShopeeAPIs` & `MinSign_CallShopeeAPI`) + 8-Country Matrix

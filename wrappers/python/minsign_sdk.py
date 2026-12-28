@@ -209,12 +209,18 @@ class MinSignClient:
         account_id: str = "",
         country: str = "VN",
         device_id: str = "",
+        platform: str = "",
     ) -> Dict[str, Any]:
         """Bind a persistent virtual device fingerprint to a Shopee account in the local vault."""
-        return self.invoke(
-            "bind_account_device",
-            {"cookie": cookie, "accountId": account_id, "country": country, "deviceId": device_id},
-        )["data"]
+        payload: Dict[str, Any] = {
+            "cookie": cookie,
+            "accountId": account_id,
+            "country": country,
+            "deviceId": device_id,
+        }
+        if platform:
+            payload["platform"] = platform
+        return self.invoke("bind_account_device", payload)["data"]
 
     def list_local_devices(self) -> Dict[str, Any]:
         """List all device profiles stored in the local encrypted vault."""
@@ -831,26 +837,31 @@ class MinSignClient:
         proxy: str = "",
         country: str = "VN",
         account_id: str = "",
+        device_id: str = "",
         mutate_mp4: bool = True,
+        is_creator_claim_aigc: bool = False,
+        platform: str = "",
     ) -> Dict[str, Any]:
-        """Upload and publish a Shopee Video with optional product tags and MP4 fingerprint mutation."""
-        return self.invoke(
-            "upload_shopee_video",
-            {
-                "videoPath": video_path,
-                "coverPath": cover_path,
-                "caption": caption,
-                "hashtags": hashtags or [],
-                "products": products or [],
-                "productLinks": product_links or [],
-                "postMode": post_mode,
-                "mutateMp4": mutate_mp4,
-                "proxy": proxy,
-                "cookie": cookie,
-                "country": country,
-                "accountId": account_id,
-            },
-        )["data"]
+        """Upload and publish a Shopee Video with optional AI-generated label (is_creator_claim_aigc), iOS/Android signing, product tags, and MP4 fingerprint mutation."""
+        payload: Dict[str, Any] = {
+            "videoPath": video_path,
+            "coverPath": cover_path,
+            "caption": caption,
+            "hashtags": hashtags or [],
+            "products": products or [],
+            "productLinks": product_links or [],
+            "postMode": post_mode,
+            "mutateMp4": mutate_mp4,
+            "isCreatorClaimAigc": bool(is_creator_claim_aigc),
+            "proxy": proxy,
+            "cookie": cookie,
+            "country": country,
+            "accountId": account_id,
+            "deviceId": device_id,
+        }
+        if platform:
+            payload["platform"] = platform
+        return self.invoke("upload_shopee_video", payload)["data"]
 
     def precheck_video_upload(
         self,
@@ -858,12 +869,22 @@ class MinSignClient:
         proxy: str = "",
         country: str = "VN",
         account_id: str = "",
+        device_id: str = "",
+        is_creator_claim_aigc: bool = False,
+        platform: str = "",
     ) -> Dict[str, Any]:
         """Verify whether an account is eligible to publish Shopee Videos."""
-        return self.invoke(
-            "precheck_video_upload",
-            {"cookie": cookie, "proxy": proxy, "country": country, "accountId": account_id},
-        )["data"]
+        payload: Dict[str, Any] = {
+            "cookie": cookie,
+            "proxy": proxy,
+            "country": country,
+            "accountId": account_id,
+            "deviceId": device_id,
+            "isCreatorClaimAigc": bool(is_creator_claim_aigc),
+        }
+        if platform:
+            payload["platform"] = platform
+        return self.invoke("precheck_video_upload", payload)["data"]
 
     def get_affiliate_products(
         self,
